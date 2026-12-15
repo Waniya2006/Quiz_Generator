@@ -1,4 +1,3 @@
-
 import os
 import json
 import html
@@ -9,12 +8,12 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # =====================================================
-# PAGE CONFIG
+# PAGE CONFIGURATION
 # =====================================================
 
 st.set_page_config(
-    page_title="Quizero AI",
-    page_icon="🧠",
+    page_title="Quizero AI | Smart Quiz Platform",
+    page_icon="✨",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -38,7 +37,7 @@ for key, value in DEFAULTS.items():
         st.session_state[key] = value
 
 # =====================================================
-# THEME COLORS
+# THEME CONFIGURATION
 # =====================================================
 
 THEMES = {
@@ -55,7 +54,9 @@ THEMES = {
         "input": "#111A2D",
         "success": "#25C995",
         "danger": "#FF647C",
+        "warning": "#F5B942",
     },
+
     "Light": {
         "bg": "#F6F4FC",
         "sidebar": "#FFFFFF",
@@ -69,6 +70,7 @@ THEMES = {
         "input": "#FFFFFF",
         "success": "#12845F",
         "danger": "#D9435D",
+        "warning": "#A76A0B",
     }
 }
 
@@ -81,7 +83,10 @@ C = THEMES[st.session_state.theme]
 st.markdown(
     f"""
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    @import url(
+        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'
+    );
 
     html, body, [class*="css"] {{
         font-family: 'Inter', sans-serif;
@@ -109,25 +114,52 @@ st.markdown(
         color: {C["text"]};
     }}
 
-    /* MAIN CONTENT */
-
     .block-container {{
         max-width: 1150px;
         padding-top: 2rem;
         padding-bottom: 2rem;
     }}
 
-    /* BRAND */
+    /* BRANDING */
 
-    .brand {{
-        font-size: 27px;
-        font-weight: 800;
-        letter-spacing: -1px;
-        color: {C["accent"]};
+    .brand-wrapper {{
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0 18px 0;
     }}
 
-    .brand-caption {{
-        font-size: 12px;
+    .brand-mark {{
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+            135deg,
+            {C["accent"]},
+            {C["accent2"]}
+        );
+        color: #FFFFFF;
+        font-size: 28px;
+        font-weight: 800;
+        box-shadow: 0 5px 18px rgba(118, 86, 216, 0.25);
+    }}
+
+    .brand-name {{
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: {C["text"]};
+        line-height: 1.2;
+    }}
+
+    .brand-tagline {{
+        font-size: 9px;
+        letter-spacing: 1.3px;
+        font-weight: 700;
         color: {C["muted"]};
         margin-top: 5px;
     }}
@@ -141,7 +173,7 @@ st.markdown(
         margin-top: 10px;
     }}
 
-    /* HERO */
+    /* HERO SECTION */
 
     .hero {{
         background: linear-gradient(
@@ -150,21 +182,31 @@ st.markdown(
             {C["card2"]}
         );
         border: 1px solid {C["border"]};
-        border-radius: 22px;
-        padding: 42px 20px;
+        border-radius: 23px;
+        padding: 48px 22px;
         text-align: center;
-        margin-bottom: 30px;
+        margin-bottom: 32px;
+        position: relative;
+        overflow: hidden;
     }}
 
-    .hero-icon {{
-        font-size: 43px;
-        margin-bottom: 12px;
+    .hero-badge {{
+        display: inline-block;
+        padding: 8px 15px;
+        border-radius: 30px;
+        background: {C["card2"]};
+        color: {C["accent"]};
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
     }}
 
     .hero-title {{
-        font-size: clamp(32px, 5vw, 48px);
+        font-size: clamp(32px, 5vw, 49px);
         font-weight: 800;
-        letter-spacing: -1.5px;
+        letter-spacing: -1.8px;
+        line-height: 1.2;
+        margin-top: 20px;
         background: linear-gradient(
             90deg,
             {C["accent"]},
@@ -177,8 +219,8 @@ st.markdown(
     .hero-description {{
         color: {C["muted"]};
         font-size: 14px;
-        line-height: 1.8;
-        margin-top: 12px;
+        line-height: 1.9;
+        margin-top: 15px;
     }}
 
     /* SECTION HEADINGS */
@@ -195,6 +237,7 @@ st.markdown(
         font-size: 13px;
         color: {C["muted"]};
         margin-bottom: 20px;
+        line-height: 1.7;
     }}
 
     /* FEATURE CARDS */
@@ -202,14 +245,15 @@ st.markdown(
     .feature-card {{
         background: {C["card"]};
         border: 1px solid {C["border"]};
-        border-radius: 16px;
-        padding: 19px;
-        min-height: 135px;
+        border-radius: 17px;
+        padding: 21px;
+        min-height: 145px;
+        transition: 0.2s;
     }}
 
     .feature-icon {{
         font-size: 25px;
-        margin-bottom: 12px;
+        margin-bottom: 13px;
     }}
 
     .feature-title {{
@@ -221,8 +265,8 @@ st.markdown(
     .feature-description {{
         color: {C["muted"]};
         font-size: 12px;
-        line-height: 1.6;
-        margin-top: 6px;
+        line-height: 1.7;
+        margin-top: 7px;
     }}
 
     /* QUESTION CARDS */
@@ -231,7 +275,7 @@ st.markdown(
         background: {C["card"]};
         border: 1px solid {C["border"]};
         border-radius: 15px;
-        padding: 19px;
+        padding: 20px;
         margin-top: 20px;
         margin-bottom: 10px;
     }}
@@ -240,15 +284,15 @@ st.markdown(
         color: {C["accent"]};
         font-size: 11px;
         font-weight: 800;
-        letter-spacing: 1px;
+        letter-spacing: 1.2px;
     }}
 
     .question-text {{
         color: {C["text"]};
         font-size: 16px;
         font-weight: 650;
-        line-height: 1.65;
-        margin-top: 9px;
+        line-height: 1.7;
+        margin-top: 10px;
     }}
 
     /* RESULTS */
@@ -260,14 +304,14 @@ st.markdown(
             {C["card"]}
         );
         border: 1px solid {C["border"]};
-        border-radius: 20px;
-        padding: 32px 20px;
+        border-radius: 21px;
+        padding: 35px 20px;
         text-align: center;
         margin: 20px 0;
     }}
 
     .result-score {{
-        font-size: 55px;
+        font-size: 57px;
         font-weight: 800;
         color: {C["accent"]};
     }}
@@ -275,14 +319,14 @@ st.markdown(
     .result-subtitle {{
         color: {C["muted"]};
         font-size: 14px;
-        margin-top: 8px;
+        margin-top: 9px;
     }}
 
     .review-card {{
         background: {C["card"]};
         border: 1px solid {C["border"]};
         border-radius: 15px;
-        padding: 19px;
+        padding: 20px;
         margin: 15px 0;
     }}
 
@@ -291,10 +335,11 @@ st.markdown(
         border-left: 4px solid {C["success"]};
         color: {C["success"]};
         border-radius: 8px;
-        padding: 12px;
+        padding: 13px;
         margin-top: 12px;
         font-size: 13px;
         font-weight: 600;
+        line-height: 1.7;
     }}
 
     .wrong-box {{
@@ -302,17 +347,18 @@ st.markdown(
         border-left: 4px solid {C["danger"]};
         color: {C["danger"]};
         border-radius: 8px;
-        padding: 12px;
+        padding: 13px;
         margin-top: 12px;
         font-size: 13px;
         font-weight: 600;
+        line-height: 1.7;
     }}
 
     .explanation {{
         color: {C["muted"]};
         font-size: 13px;
-        line-height: 1.7;
-        margin-top: 14px;
+        line-height: 1.8;
+        margin-top: 15px;
     }}
 
     /* INPUTS */
@@ -325,6 +371,10 @@ st.markdown(
         border-radius: 11px !important;
     }}
 
+    .stTextArea textarea::placeholder {{
+        color: {C["muted"]} !important;
+    }}
+
     .stSelectbox div[data-baseweb="select"] > div {{
         background: {C["input"]} !important;
         color: {C["text"]} !important;
@@ -334,6 +384,12 @@ st.markdown(
 
     .stRadio label {{
         color: {C["text"]} !important;
+    }}
+
+    /* SLIDER */
+
+    .stSlider [data-baseweb="slider"] {{
+        color: {C["accent"]};
     }}
 
     /* BUTTONS */
@@ -357,6 +413,7 @@ st.markdown(
     .stFormSubmitButton > button:hover {{
         opacity: 0.88;
         border: none;
+        color: #FFFFFF !important;
     }}
 
     /* METRICS */
@@ -365,7 +422,7 @@ st.markdown(
         background: {C["card"]};
         border: 1px solid {C["border"]};
         border-radius: 14px;
-        padding: 15px;
+        padding: 16px;
     }}
 
     [data-testid="stMetricLabel"] {{
@@ -376,23 +433,51 @@ st.markdown(
         color: {C["text"]};
     }}
 
+    /* PROGRESS */
+
+    [data-testid="stProgressBar"] > div {{
+        background-color: {C["border"]};
+    }}
+
+    [data-testid="stProgressBar"] > div > div {{
+        background: linear-gradient(
+            90deg,
+            {C["accent"]},
+            {C["accent2"]}
+        );
+    }}
+
     /* FOOTER */
 
     .footer {{
         text-align: center;
         color: {C["muted"]};
-        padding: 35px 0 12px;
+        padding: 38px 0 12px;
         font-size: 12px;
-        line-height: 1.8;
+        line-height: 1.9;
     }}
 
+    .footer-brand {{
+        color: {C["accent"]};
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }}
+
+    /* MOBILE */
+
     @media (max-width: 640px) {{
+
         .block-container {{
             padding-top: 1rem;
         }}
 
         .hero {{
-            padding: 28px 14px;
+            padding: 30px 14px;
+        }}
+
+        .hero-title {{
+            font-size: 34px;
         }}
 
         .feature-card {{
@@ -401,13 +486,18 @@ st.markdown(
         }}
 
         .result-score {{
-            font-size: 43px;
+            font-size: 44px;
         }}
 
         .question-card {{
-            padding: 14px;
+            padding: 15px;
+        }}
+
+        .brand-name {{
+            font-size: 21px;
         }}
     }}
+
     </style>
     """,
     unsafe_allow_html=True
@@ -419,13 +509,20 @@ st.markdown(
 
 with st.sidebar:
 
-    st.markdown(
-        '<div class="brand">🧠 Quizero AI</div>',
-        unsafe_allow_html=True
-    )
+    # Unique Q branding
 
     st.markdown(
-        '<div class="brand-caption">Smart Learning. Smarter Testing.</div>',
+        """
+        <div class="brand-wrapper">
+            <div class="brand-mark">Q</div>
+            <div>
+                <div class="brand-name">Quizero AI</div>
+                <div class="brand-tagline">
+                    LEARN SMARTER. TEST BETTER.
+                </div>
+            </div>
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
@@ -452,7 +549,7 @@ with st.sidebar:
     )
 
     st.markdown("📚  Create quizzes on any topic")
-    st.markdown("🎯  Select your difficulty")
+    st.markdown("🎯  Choose your difficulty")
     st.markdown("📝  Practice up to 50 MCQs")
     st.markdown("📊  View your performance")
     st.markdown("💡  Learn through explanations")
@@ -465,29 +562,9 @@ with st.sidebar:
     )
 
     st.caption(
-        "Practice smarter and build your knowledge "
-        "one question at a time."
+        "A smarter way to practice, test your knowledge "
+        "and improve your learning."
     )
-
-# =====================================================
-# HERO SECTION
-# =====================================================
-
-st.markdown(
-    """
-    <div class="hero">
-        <div class="hero-icon">🧠</div>
-        <div class="hero-title">Quizero AI</div>
-        <div class="hero-description">
-            Turn any topic into an interactive quiz.
-            <br>
-            Challenge yourself, test your knowledge
-            and improve your learning.
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
 
 # =====================================================
 # API KEY
@@ -497,15 +574,45 @@ def get_api_key():
 
     try:
         key = st.secrets.get("GROQ_API_KEY", "")
+
         if key:
             return key.strip()
+
     except Exception:
         pass
 
     return os.getenv("GROQ_API_KEY", "").strip()
 
 # =====================================================
-# QUIZ GENERATION
+# HERO SECTION
+# =====================================================
+
+st.markdown(
+    """
+    <div class="hero">
+
+        <div class="hero-badge">
+            AI-POWERED LEARNING
+        </div>
+
+        <div class="hero-title">
+            Make Knowledge<br>
+            Your Strength.
+        </div>
+
+        <div class="hero-description">
+            Create personalized quizzes, challenge your knowledge
+            <br>
+            and turn every practice session into progress.
+        </div>
+
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
+# =====================================================
+# QUIZ GENERATION FUNCTION
 # =====================================================
 
 def generate_quiz(topic, count, difficulty):
@@ -533,7 +640,11 @@ def generate_quiz(topic, count, difficulty):
         for batch_number in range(total_batches):
 
             start = batch_number * batch_size
-            current_count = min(batch_size, count - start)
+
+            current_count = min(
+                batch_size,
+                count - start
+            )
 
             status.info(
                 f"Preparing your quiz: "
@@ -541,22 +652,28 @@ def generate_quiz(topic, count, difficulty):
             )
 
             prompt = f"""
-Create exactly {current_count} multiple-choice questions.
+You are an expert educational quiz generator.
+
+Create exactly {current_count} NEW multiple-choice questions.
 
 Topic: {topic}
+
 Difficulty: {difficulty}
 
 Requirements:
-1. Exactly {current_count} questions.
-2. Four options per question.
-3. Only one correct answer.
-4. Correct answer must exactly match an option.
-5. Include a clear explanation.
-6. Keep questions relevant to the topic.
-7. Avoid repeated questions.
-8. Return valid JSON only.
 
-Use this structure:
+1. Generate exactly {current_count} questions.
+2. Each question must have exactly four options.
+3. Each question must have only one correct answer.
+4. The correct answer must exactly match one option.
+5. Provide a clear and useful explanation.
+6. Questions must be relevant to the topic.
+7. Avoid repeated questions.
+8. Keep the difficulty consistent.
+9. Return valid JSON only.
+10. Do not include markdown or extra text.
+
+Required JSON structure:
 
 {{
     "questions": [
@@ -569,7 +686,7 @@ Use this structure:
                 "Option D"
             ],
             "correct_answer": "Exact correct option",
-            "explanation": "Explanation"
+            "explanation": "Explanation of the answer"
         }}
     ]
 }}
@@ -581,8 +698,8 @@ Use this structure:
                     {
                         "role": "system",
                         "content": (
-                            "You are an expert educational quiz generator. "
-                            "Return valid JSON only."
+                            "You are a professional educational "
+                            "quiz generator. Return valid JSON only."
                         )
                     },
                     {
@@ -601,19 +718,22 @@ Use this structure:
                 raise ValueError("AI returned an empty response.")
 
             quiz = json.loads(content)
+
             questions = quiz.get("questions", [])
 
             if not isinstance(questions, list):
-                raise ValueError("Invalid question list.")
+                raise ValueError("Invalid question list received.")
 
             if len(questions) != current_count:
                 raise ValueError(
                     "AI returned an incorrect number of questions."
                 )
 
+            # Validate each question
+
             for q in questions:
 
-                required = [
+                required_fields = [
                     "question",
                     "options",
                     "correct_answer",
@@ -623,29 +743,40 @@ Use this structure:
                 if not isinstance(q, dict):
                     raise ValueError("Invalid question format.")
 
-                if not all(field in q for field in required):
-                    raise ValueError("Question information is missing.")
+                if not all(
+                    field in q for field in required_fields
+                ):
+                    raise ValueError(
+                        "A question is missing required information."
+                    )
 
-                if not isinstance(q["question"], str) or not q["question"].strip():
+                if (
+                    not isinstance(q["question"], str)
+                    or not q["question"].strip()
+                ):
                     raise ValueError("Question text is empty.")
 
                 if not isinstance(q["options"], list):
-                    raise ValueError("Invalid options.")
+                    raise ValueError("Invalid options format.")
 
                 if len(q["options"]) != 4:
-                    raise ValueError("Each question needs four options.")
+                    raise ValueError(
+                        "Each question must have four options."
+                    )
 
                 if not all(
                     isinstance(option, str) and option.strip()
                     for option in q["options"]
                 ):
-                    raise ValueError("Invalid answer option.")
+                    raise ValueError("Invalid answer options.")
 
                 if len(set(q["options"])) != 4:
                     raise ValueError("Duplicate options detected.")
 
                 if q["correct_answer"] not in q["options"]:
-                    raise ValueError("Correct answer is invalid.")
+                    raise ValueError(
+                        "Correct answer does not match the options."
+                    )
 
                 if (
                     not isinstance(q["explanation"], str)
@@ -654,13 +785,21 @@ Use this structure:
                     raise ValueError("Explanation is missing.")
 
             all_questions.extend(questions)
-            progress.progress((batch_number + 1) / total_batches)
+
+            progress.progress(
+                (batch_number + 1) / total_batches
+            )
 
         progress.empty()
         status.empty()
 
         if len(all_questions) != count:
-            raise ValueError("Incorrect total question count.")
+            raise ValueError(
+                "The generated quiz does not contain the requested "
+                "number of questions."
+            )
+
+        # Check duplicate questions
 
         normalized = [
             q["question"].strip().lower()
@@ -669,20 +808,28 @@ Use this structure:
 
         if len(set(normalized)) != len(normalized):
             raise ValueError(
-                "Duplicate questions generated. Please try again."
+                "Duplicate questions were generated. Please try again."
             )
 
         return {"questions": all_questions}
 
     except json.JSONDecodeError:
+
         progress.empty()
         status.empty()
-        st.error("AI returned an invalid response. Please try again.")
+
+        st.error(
+            "AI returned an invalid response. Please try again."
+        )
 
     except Exception as e:
+
         progress.empty()
         status.empty()
-        st.error(f"Unable to generate quiz: {e}")
+
+        st.error(
+            f"Unable to generate quiz: {e}"
+        )
 
     return None
 
@@ -693,34 +840,60 @@ Use this structure:
 if st.session_state.quiz_data is None:
 
     st.markdown(
-        '<div class="section-heading">✨ Create Your Quiz</div>',
+        '<div class="section-heading">Create Your Quiz</div>',
         unsafe_allow_html=True
     )
 
     st.markdown(
         '<div class="section-description">'
-        'Customize your quiz and start testing your knowledge.'
+        'Choose your topic and customize your learning experience.'
         '</div>',
         unsafe_allow_html=True
     )
 
+    # Feature cards
+
     col1, col2, col3 = st.columns(3)
 
     features = [
-        ("📚", "Any Topic", "Practice any subject or study topic."),
-        ("🎯", "Custom Difficulty", "Choose Easy, Medium or Hard."),
-        ("📊", "Instant Results", "Check your score and review answers.")
+        (
+            "📚",
+            "Any Topic",
+            "Practice any subject or study topic."
+        ),
+        (
+            "🎯",
+            "Custom Difficulty",
+            "Choose Easy, Medium or Hard."
+        ),
+        (
+            "📊",
+            "Instant Results",
+            "Check your score and review answers."
+        )
     ]
 
-    for column, feature in zip([col1, col2, col3], features):
+    for column, feature in zip(
+        [col1, col2, col3],
+        features
+    ):
 
         with column:
+
             st.markdown(
                 f"""
                 <div class="feature-card">
-                    <div class="feature-icon">{feature[0]}</div>
-                    <div class="feature-title">{feature[1]}</div>
-                    <div class="feature-description">{feature[2]}</div>
+                    <div class="feature-icon">
+                        {feature[0]}
+                    </div>
+
+                    <div class="feature-title">
+                        {feature[1]}
+                    </div>
+
+                    <div class="feature-description">
+                        {feature[2]}
+                    </div>
                 </div>
                 """,
                 unsafe_allow_html=True
@@ -728,9 +901,11 @@ if st.session_state.quiz_data is None:
 
     st.write("")
 
+    # Quiz setup panel
+
     with st.container(border=True):
 
-        st.markdown("### 📝 Quiz Details")
+        st.markdown("### Quiz Details")
 
         topic = st.text_area(
             "What would you like to practice?",
@@ -745,6 +920,7 @@ if st.session_state.quiz_data is None:
         col1, col2 = st.columns(2)
 
         with col1:
+
             count = st.slider(
                 "Number of MCQs",
                 min_value=3,
@@ -755,6 +931,7 @@ if st.session_state.quiz_data is None:
             )
 
         with col2:
+
             difficulty = st.selectbox(
                 "Difficulty Level",
                 ["Easy", "Medium", "Hard"],
@@ -762,11 +939,11 @@ if st.session_state.quiz_data is None:
             )
 
         st.caption(
-            "Choose between 3 and 50 multiple-choice questions."
+            "Generate between 3 and 50 multiple-choice questions."
         )
 
         generate_clicked = st.button(
-            "✨ Generate My Quiz",
+            "✨  Generate My Quiz",
             use_container_width=True
         )
 
@@ -774,11 +951,15 @@ if st.session_state.quiz_data is None:
 
         if not topic.strip():
 
-            st.warning("Please enter a topic first.")
+            st.warning(
+                "Please enter a topic before generating your quiz."
+            )
 
         else:
 
-            with st.spinner("Quizero AI is preparing your quiz..."):
+            with st.spinner(
+                "Quizero AI is preparing your quiz..."
+            ):
 
                 quiz = generate_quiz(
                     topic.strip(),
@@ -795,8 +976,12 @@ if st.session_state.quiz_data is None:
                 st.session_state.submitted = False
                 st.session_state.user_answers = {}
 
+                # Clear previous answer selections
+
                 for i in range(50):
+
                     key = f"answer_{i}"
+
                     if key in st.session_state:
                         del st.session_state[key]
 
@@ -811,7 +996,7 @@ if st.session_state.quiz_data is not None:
     questions = st.session_state.quiz_data["questions"]
 
     st.markdown(
-        '<div class="section-heading">📝 Your Quiz</div>',
+        '<div class="section-heading">Your Quiz</div>',
         unsafe_allow_html=True
     )
 
@@ -822,11 +1007,13 @@ if st.session_state.quiz_data is not None:
             &nbsp; | &nbsp;
             Difficulty: {html.escape(st.session_state.quiz_difficulty)}
             &nbsp; | &nbsp;
-            {len(questions)} Questions
+            Total Questions: {len(questions)}
         </div>
         """,
         unsafe_allow_html=True
     )
+
+    # Answer form
 
     if not st.session_state.submitted:
 
@@ -839,26 +1026,29 @@ if st.session_state.quiz_data is not None:
                 st.markdown(
                     f"""
                     <div class="question-card">
+
                         <div class="question-number">
                             QUESTION {index + 1} / {len(questions)}
                         </div>
+
                         <div class="question-text">
                             {html.escape(q["question"])}
                         </div>
+
                     </div>
                     """,
                     unsafe_allow_html=True
                 )
 
                 selected_answers[index] = st.radio(
-                    f"Your answer for Question {index + 1}",
+                    f"Choose your answer for Question {index + 1}",
                     q["options"],
                     index=None,
                     key=f"answer_{index}"
                 )
 
             submitted = st.form_submit_button(
-                "✅ Submit My Answers",
+                "✅  Submit My Answers",
                 use_container_width=True
             )
 
@@ -874,13 +1064,14 @@ if st.session_state.quiz_data is not None:
 
                 st.warning(
                     "Please answer all questions before submitting. "
-                    f"Unanswered: {unanswered}"
+                    f"Unanswered questions: {unanswered}"
                 )
 
             else:
 
                 st.session_state.user_answers = selected_answers
                 st.session_state.submitted = True
+
                 st.rerun()
 
 # =====================================================
@@ -905,59 +1096,104 @@ if (
 
     total = len(questions)
     wrong = total - correct
+
     percentage = (correct / total) * 100
 
     st.markdown(
-        '<div class="section-heading">🏆 Your Results</div>',
+        '<div class="section-heading">Your Results</div>',
         unsafe_allow_html=True
     )
 
     st.markdown(
         f"""
         <div class="result-hero">
-            <div class="result-score">{percentage:.0f}%</div>
+
+            <div class="result-score">
+                {percentage:.0f}%
+            </div>
+
             <h2>Quiz Completed!</h2>
+
             <div class="result-subtitle">
                 You scored {correct} out of {total} questions.
             </div>
+
         </div>
         """,
         unsafe_allow_html=True
     )
 
+    # Result metrics
+
     col1, col2, col3 = st.columns(3)
 
-    col1.metric("Total Questions", total)
-    col2.metric("Correct Answers", correct)
-    col3.metric("Wrong Answers", wrong)
+    col1.metric(
+        "Total Questions",
+        total
+    )
 
-    st.markdown("### 📊 Performance")
+    col2.metric(
+        "Correct Answers",
+        correct
+    )
+
+    col3.metric(
+        "Wrong Answers",
+        wrong
+    )
+
+    # Performance
+
+    st.markdown("### Performance")
 
     st.progress(percentage / 100)
 
-    st.caption(f"Your final score is {percentage:.1f}%")
+    st.caption(
+        f"Your final score is {percentage:.1f}%"
+    )
 
     if percentage == 100:
-        st.success("Outstanding! You answered everything correctly! 🎉")
+
+        st.success(
+            "Outstanding! You answered every question correctly! 🎉"
+        )
+
     elif percentage >= 80:
-        st.success("Excellent work! You have a strong understanding.")
+
+        st.success(
+            "Excellent work! You have a strong understanding of this topic."
+        )
+
     elif percentage >= 60:
-        st.success("Good job! Keep practicing to improve further.")
+
+        st.success(
+            "Good job! Keep practicing to improve further."
+        )
+
     elif percentage >= 40:
-        st.info("Good effort! Review your mistakes and keep learning.")
+
+        st.info(
+            "Good effort! Review your mistakes and keep learning."
+        )
+
     else:
-        st.warning("Keep practicing! Every attempt is a learning opportunity.")
+
+        st.warning(
+            "Keep practicing! Every attempt is a learning opportunity."
+        )
 
     st.divider()
 
+    # Answer review
+
     st.markdown(
-        '<div class="section-heading">📋 Review Your Answers</div>',
+        '<div class="section-heading">Review Your Answers</div>',
         unsafe_allow_html=True
     )
 
     st.markdown(
         '<div class="section-description">'
-        'Review the correct answers and explanations.'
+        'Understand your mistakes and learn from every question.'
         '</div>',
         unsafe_allow_html=True
     )
@@ -965,7 +1201,9 @@ if (
     for index, q in enumerate(questions):
 
         user_answer = st.session_state.user_answers[index]
+
         correct_answer = q["correct_answer"]
+
         is_correct = user_answer == correct_answer
 
         safe_question = html.escape(q["question"])
@@ -977,7 +1215,8 @@ if (
 
             answer_html = f"""
             <div class="correct-box">
-                ✓ Your Answer: {safe_user}<br>
+                ✓ Your Answer: {safe_user}
+                <br>
                 Correct!
             </div>
             """
@@ -988,6 +1227,7 @@ if (
             <div class="wrong-box">
                 ✗ Your Answer: {safe_user}
             </div>
+
             <div class="correct-box">
                 ✓ Correct Answer: {safe_correct}
             </div>
@@ -996,17 +1236,23 @@ if (
         st.markdown(
             f"""
             <div class="review-card">
+
                 <div class="question-number">
                     QUESTION {index + 1}
                 </div>
+
                 <div class="question-text">
                     {safe_question}
                 </div>
+
                 {answer_html}
+
                 <div class="explanation">
-                    <b>Explanation:</b><br>
+                    <b>Explanation:</b>
+                    <br>
                     {safe_explanation}
                 </div>
+
             </div>
             """,
             unsafe_allow_html=True
@@ -1014,8 +1260,10 @@ if (
 
     st.write("")
 
+    # New quiz
+
     if st.button(
-        "🔄 Create a New Quiz",
+        "↻  Create a New Quiz",
         use_container_width=True
     ):
 
@@ -1027,7 +1275,9 @@ if (
         st.session_state.quiz_count = 10
 
         for i in range(50):
+
             key = f"answer_{i}"
+
             if key in st.session_state:
                 del st.session_state[key]
 
@@ -1040,13 +1290,21 @@ if (
 st.markdown(
     """
     <div class="footer">
-        <b>🧠 Quizero AI</b>
-        <br>
-        Smart Learning. Smarter Testing.
+
+        <div class="footer-brand">
+            QUIZERO AI
+        </div>
+
+        Learn Smarter. Test Better.
+
         <br><br>
-        Made with ❤️ using Streamlit
+
+        Made with care for smarter learning.
+
         <br>
+
         © 2026 Quizero AI
+
     </div>
     """,
     unsafe_allow_html=True
