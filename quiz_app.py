@@ -12,7 +12,7 @@ load_dotenv()
 # =====================================================
 
 st.set_page_config(
-    page_title="Quizero AI | Smart Quiz Platform",
+    page_title="Quizero AI | 3D Smart Quiz Platform",
     page_icon="✨",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -42,51 +42,51 @@ for key, value in DEFAULTS.items():
 
 THEMES = {
     "Dark": {
-        "bg": "#090D16",
-        "sidebar": "#0F1624",
-        "card": "#131C2E",
-        "card2": "#1A253B",
-        "option_bg": "#172236",
-        "option_hover": "#202E4A",
+        "bg": "#070B14",
+        "sidebar": "#0D1322",
+        "card": "#121B30",
+        "card2": "#192542",
+        "option_bg": "#152038",
+        "option_hover": "#1E2E50",
         "text": "#F8FAFC",
         "muted": "#94A3B8",
-        "border": "#26334D",
+        "border": "#263659",
         "accent": "#8B5CF6",
-        "accent2": "#3B82F6",
-        "input": "#0F1624",
+        "accent2": "#38BDF8",
+        "input": "#0E1628",
         "success": "#10B981",
-        "success_bg": "rgba(16, 185, 129, 0.12)",
+        "success_bg": "rgba(16, 185, 129, 0.14)",
         "danger": "#F43F5E",
-        "danger_bg": "rgba(244, 63, 94, 0.12)",
-        "warning": "#F59E0B",
-        "shadow": "0 10px 30px -10px rgba(0, 0, 0, 0.5)",
+        "danger_bg": "rgba(244, 63, 94, 0.14)",
+        "shadow_3d": "0 20px 40px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(139, 92, 246, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+        "btn_3d": "0 6px 0 #4C1D95, 0 14px 24px rgba(56, 189, 248, 0.25)",
     },
     "Light": {
-        "bg": "#F8FAFC",
+        "bg": "#F1F5F9",
         "sidebar": "#FFFFFF",
         "card": "#FFFFFF",
-        "card2": "#F1F5F9",
+        "card2": "#EEF2FF",
         "option_bg": "#F8FAFC",
-        "option_hover": "#EEF2FF",
+        "option_hover": "#E0E7FF",
         "text": "#0F172A",
         "muted": "#64748B",
-        "border": "#E2E8F0",
+        "border": "#CBD5E1",
         "accent": "#7C3AED",
         "accent2": "#2563EB",
         "input": "#FFFFFF",
         "success": "#059669",
-        "success_bg": "rgba(5, 150, 105, 0.10)",
+        "success_bg": "rgba(5, 150, 105, 0.12)",
         "danger": "#E11D48",
-        "danger_bg": "rgba(225, 29, 72, 0.10)",
-        "warning": "#D97706",
-        "shadow": "0 10px 25px -5px rgba(15, 23, 42, 0.06)",
+        "danger_bg": "rgba(225, 29, 72, 0.12)",
+        "shadow_3d": "0 18px 35px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+        "btn_3d": "0 6px 0 #5B21B6, 0 12px 20px rgba(37, 99, 235, 0.2)",
     }
 }
 
 C = THEMES[st.session_state.theme]
 
 # =====================================================
-# CUSTOM CSS
+# 3D CUSTOM CSS
 # =====================================================
 
 st.markdown(
@@ -99,7 +99,10 @@ st.markdown(
     }}
 
     .stApp {{
-        background-color: {C["bg"]};
+        background:
+            radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.14), transparent 35%),
+            radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
+            {C["bg"]};
         color: {C["text"]};
     }}
 
@@ -108,7 +111,7 @@ st.markdown(
     }}
 
     [data-testid="stSidebar"] {{
-        background-color: {C["sidebar"]};
+        background: {C["sidebar"]};
         border-right: 1px solid {C["border"]};
     }}
 
@@ -121,12 +124,13 @@ st.markdown(
     }}
 
     .block-container {{
-        max-width: 980px;
+        max-width: 1000px;
         padding-top: 1.5rem;
         padding-bottom: 3rem;
+        perspective: 1200px;
     }}
 
-    /* BRANDING */
+    /* 3D BRANDING */
     .brand-wrapper {{
         display: flex;
         align-items: center;
@@ -135,10 +139,10 @@ st.markdown(
     }}
 
     .brand-mark {{
-        width: 44px;
-        height: 44px;
-        min-width: 44px;
-        border-radius: 12px;
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        border-radius: 14px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -146,7 +150,8 @@ st.markdown(
         color: #FFFFFF !important;
         font-size: 24px;
         font-weight: 800;
-        box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
+        box-shadow: 0 5px 0 #4C1D95, 0 10px 20px rgba(124, 58, 237, 0.4);
+        transform: translateY(-2px);
     }}
 
     .brand-name {{
@@ -154,7 +159,6 @@ st.markdown(
         font-weight: 800;
         letter-spacing: -0.5px;
         color: {C["text"]};
-        line-height: 1.1;
     }}
 
     .brand-tagline {{
@@ -162,7 +166,7 @@ st.markdown(
         letter-spacing: 1.2px;
         font-weight: 700;
         color: {C["muted"]};
-        margin-top: 4px;
+        margin-top: 3px;
     }}
 
     .side-label {{
@@ -176,52 +180,56 @@ st.markdown(
 
     .side-item {{
         font-size: 13.5px;
-        color: {C["text"]};
         padding: 6px 0;
-        display: flex;
-        align-items: center;
-        gap: 8px;
     }}
 
-    /* HERO SECTION */
-    .hero {{
-        background: linear-gradient(135deg, {C["card"]}, {C["card2"]});
+    /* 3D HERO STAGE */
+    .hero-3d {{
+        background: linear-gradient(145deg, {C["card2"]}, {C["card"]});
         border: 1px solid {C["border"]};
-        border-radius: 20px;
-        padding: 36px 24px;
+        border-radius: 24px;
+        padding: 40px 26px;
         text-align: center;
         margin-bottom: 28px;
-        box-shadow: {C["shadow"]};
+        box-shadow: {C["shadow_3d"]};
+        transform-style: preserve-3d;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }}
+
+    .hero-3d:hover {{
+        transform: rotateX(3deg) rotateY(-3deg) translateY(-4px);
     }}
 
     .hero-badge {{
         display: inline-block;
-        padding: 6px 14px;
+        padding: 7px 16px;
         border-radius: 999px;
         background: {C["bg"]};
         border: 1px solid {C["border"]};
-        color: {C["accent"]};
+        color: {C["accent2"]};
         font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 1.2px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }}
 
     .hero-title {{
-        font-size: clamp(28px, 4.5vw, 44px);
+        font-size: clamp(30px, 4.8vw, 46px);
         font-weight: 800;
-        letter-spacing: -1.2px;
+        letter-spacing: -1.4px;
         line-height: 1.15;
         margin-top: 16px;
         background: linear-gradient(90deg, {C["accent"]}, {C["accent2"]});
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 8px 16px rgba(139, 92, 246, 0.25));
     }}
 
     .hero-description {{
         color: {C["muted"]};
         font-size: 15px;
-        line-height: 1.6;
-        max-width: 560px;
+        line-height: 1.65;
+        max-width: 580px;
         margin: 12px auto 0 auto;
     }}
 
@@ -230,51 +238,59 @@ st.markdown(
         font-size: 22px;
         font-weight: 800;
         letter-spacing: -0.4px;
-        color: {C["text"]};
         margin-bottom: 4px;
     }}
 
     .section-description {{
         font-size: 14px;
         color: {C["muted"]};
-        margin-bottom: 20px;
+        margin-bottom: 18px;
     }}
 
-    /* FEATURE CARDS */
-    .feature-card {{
-        background: {C["card"]};
+    /* 3D FEATURE CARDS */
+    .feature-card-3d {{
+        background: linear-gradient(160deg, {C["card2"]}, {C["card"]});
         border: 1px solid {C["border"]};
-        border-radius: 16px;
-        padding: 20px;
+        border-radius: 18px;
+        padding: 22px;
         height: 100%;
-        box-shadow: {C["shadow"]};
-        transition: transform 0.2s ease, border-color 0.2s ease;
+        box-shadow: {C["shadow_3d"]};
+        transform-style: preserve-3d;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
     }}
 
-    .feature-card:hover {{
-        transform: translateY(-3px);
-        border-color: {C["accent"]};
+    .feature-card-3d:hover {{
+        transform: perspective(900px) rotateX(6deg) rotateY(-5deg) translateY(-6px);
+        border-color: {C["accent2"]};
     }}
 
-    .feature-icon {{
-        font-size: 24px;
-        margin-bottom: 10px;
+    .feature-icon-3d {{
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        background: {C["bg"]};
+        border: 1px solid {C["border"]};
+        margin-bottom: 12px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
     }}
 
     .feature-title {{
-        color: {C["text"]};
-        font-size: 15px;
+        font-size: 15.5px;
         font-weight: 700;
     }}
 
     .feature-description {{
         color: {C["muted"]};
         font-size: 13px;
-        line-height: 1.5;
+        line-height: 1.55;
         margin-top: 6px;
     }}
 
-    /* QUIZ META PILLS */
+    /* META BAR */
     .meta-bar {{
         display: flex;
         flex-wrap: wrap;
@@ -285,30 +301,31 @@ st.markdown(
     .meta-pill {{
         background: {C["card"]};
         border: 1px solid {C["border"]};
-        padding: 6px 14px;
+        padding: 7px 15px;
         border-radius: 999px;
         font-size: 13px;
         font-weight: 600;
-        color: {C["text"]};
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
     }}
 
     .meta-pill span {{
-        color: {C["accent"]};
+        color: {C["accent2"]};
         font-weight: 700;
     }}
 
-    /* QUESTION CARDS */
-    .question-header {{
-        background: {C["card"]};
+    /* 3D QUESTION BLOCKS */
+    .question-header-3d {{
+        background: linear-gradient(145deg, {C["card2"]}, {C["card"]});
         border: 1px solid {C["border"]};
         border-bottom: none;
-        border-radius: 16px 16px 0 0;
+        border-radius: 18px 18px 0 0;
         padding: 20px 22px 14px 22px;
-        margin-top: 18px;
+        margin-top: 20px;
+        box-shadow: {C["shadow_3d"]};
     }}
 
     .question-number {{
-        color: {C["accent"]};
+        color: {C["accent2"]};
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 1.2px;
@@ -316,22 +333,20 @@ st.markdown(
     }}
 
     .question-text {{
-        color: {C["text"]};
         font-size: 16.5px;
         font-weight: 700;
         line-height: 1.55;
         margin-top: 8px;
     }}
 
-    /* RADIO OPTIONS BOXED STYLING */
     div[data-testid="stRadio"] > div[role="radiogroup"] {{
         background: {C["card"]};
         border: 1px solid {C["border"]};
         border-top: none;
-        border-radius: 0 0 16px 16px;
-        padding: 6px 22px 22px 22px;
+        border-radius: 0 0 18px 18px;
+        padding: 8px 22px 22px 22px;
         gap: 10px;
-        box-shadow: {C["shadow"]};
+        box-shadow: {C["shadow_3d"]};
     }}
 
     div[data-testid="stRadio"] > div[role="radiogroup"] > label {{
@@ -342,15 +357,16 @@ st.markdown(
         margin: 0 !important;
         width: 100%;
         cursor: pointer;
-        transition: all 0.15s ease;
+        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+        transition: all 0.16s ease;
     }}
 
     div[data-testid="stRadio"] > div[role="radiogroup"] > label:hover {{
         background: {C["option_hover"]};
-        border-color: {C["accent"]};
+        border-color: {C["accent2"]};
+        transform: translateX(4px);
     }}
 
-    /* Sidebar radio fix so sidebar theme toggle stays compact */
     [data-testid="stSidebar"] div[data-testid="stRadio"] > div[role="radiogroup"] {{
         background: transparent;
         border: none;
@@ -363,21 +379,22 @@ st.markdown(
         padding: 6px 12px !important;
         width: auto;
         border-radius: 8px;
+        box-shadow: none;
     }}
 
-    /* RESULTS */
-    .result-hero {{
-        background: linear-gradient(135deg, {C["card"]}, {C["card2"]});
+    /* 3D RESULTS */
+    .result-hero-3d {{
+        background: linear-gradient(145deg, {C["card2"]}, {C["card"]});
         border: 1px solid {C["border"]};
-        border-radius: 20px;
+        border-radius: 22px;
         padding: 36px 20px;
         text-align: center;
         margin: 16px 0 24px 0;
-        box-shadow: {C["shadow"]};
+        box-shadow: {C["shadow_3d"]};
     }}
 
     .result-score {{
-        font-size: 60px;
+        font-size: 62px;
         font-weight: 800;
         line-height: 1;
         background: linear-gradient(90deg, {C["accent"]}, {C["accent2"]});
@@ -391,13 +408,13 @@ st.markdown(
         margin-top: 8px;
     }}
 
-    .review-card {{
-        background: {C["card"]};
+    .review-card-3d {{
+        background: linear-gradient(155deg, {C["card2"]}, {C["card"]});
         border: 1px solid {C["border"]};
-        border-radius: 16px;
+        border-radius: 18px;
         padding: 22px;
         margin: 16px 0;
-        box-shadow: {C["shadow"]};
+        box-shadow: {C["shadow_3d"]};
     }}
 
     .correct-box {{
@@ -423,22 +440,22 @@ st.markdown(
     }}
 
     .explanation {{
-        background: {C["card2"]};
-        border-radius: 10px;
+        background: {C["bg"]};
+        border: 1px solid {C["border"]};
+        border-radius: 12px;
         padding: 14px 16px;
-        color: {C["text"]};
         font-size: 13.5px;
         line-height: 1.65;
         margin-top: 14px;
     }}
 
-    /* INPUTS & CONTAINERS */
+    /* CONTAINERS & INPUTS */
     [data-testid="stVerticalBlockBorderWrapper"] {{
         background: {C["card"]};
         border: 1px solid {C["border"]} !important;
-        border-radius: 18px !important;
-        padding: 8px;
-        box-shadow: {C["shadow"]};
+        border-radius: 20px !important;
+        padding: 10px;
+        box-shadow: {C["shadow_3d"]};
     }}
 
     .stTextArea textarea,
@@ -447,12 +464,6 @@ st.markdown(
         color: {C["text"]} !important;
         border: 1px solid {C["border"]} !important;
         border-radius: 12px !important;
-        font-size: 14.5px !important;
-    }}
-
-    .stTextArea textarea:focus {{
-        border-color: {C["accent"]} !important;
-        box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2) !important;
     }}
 
     .stSelectbox div[data-baseweb="select"] > div {{
@@ -462,98 +473,69 @@ st.markdown(
         border-radius: 12px !important;
     }}
 
-    /* BUTTONS */
+    /* 3D TACTILE BUTTONS */
     .stButton > button,
     .stFormSubmitButton > button {{
         background: linear-gradient(100deg, {C["accent"]}, {C["accent2"]});
         color: #FFFFFF !important;
         border: none !important;
-        border-radius: 12px !important;
-        min-height: 48px;
+        border-radius: 14px !important;
+        min-height: 50px;
         font-size: 15px !important;
-        font-weight: 700 !important;
-        box-shadow: 0 6px 18px rgba(124, 58, 237, 0.28);
-        transition: all 0.2s ease;
+        font-weight: 800 !important;
+        box-shadow: {C["btn_3d"]};
+        transition: all 0.14s ease;
     }}
 
     .stButton > button:hover,
     .stFormSubmitButton > button:hover {{
-        transform: translateY(-1px);
-        box-shadow: 0 8px 22px rgba(124, 58, 237, 0.4);
-        opacity: 0.95;
+        transform: translateY(-2px);
     }}
 
-    /* Secondary Button (Back button) */
+    .stButton > button:active,
+    .stFormSubmitButton > button:active {{
+        transform: translateY(4px);
+        box-shadow: 0 2px 0 #4C1D95;
+    }}
+
     button[kind="secondary"] {{
         background: {C["card"]} !important;
         color: {C["text"]} !important;
         border: 1px solid {C["border"]} !important;
-        box-shadow: none !important;
-        min-height: 40px !important;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25) !important;
+        min-height: 42px !important;
         font-size: 13.5px !important;
     }}
 
-    button[kind="secondary"]:hover {{
-        border-color: {C["accent"]} !important;
-        color: {C["accent"]} !important;
-    }}
-
-    /* METRICS */
     [data-testid="stMetric"] {{
-        background: {C["card"]};
+        background: linear-gradient(145deg, {C["card2"]}, {C["card"]});
         border: 1px solid {C["border"]};
-        border-radius: 14px;
+        border-radius: 16px;
         padding: 16px 20px;
-        box-shadow: {C["shadow"]};
+        box-shadow: {C["shadow_3d"]};
     }}
 
-    [data-testid="stMetricLabel"] {{
-        color: {C["muted"]};
-        font-weight: 600;
-    }}
-
-    [data-testid="stMetricValue"] {{
-        color: {C["text"]};
-        font-weight: 800;
-    }}
-
-    /* FOOTER */
     .footer {{
         text-align: center;
         color: {C["muted"]};
-        padding: 40px 0 10px;
+        padding: 36px 0 10px;
         font-size: 12.5px;
-        line-height: 1.8;
         border-top: 1px solid {C["border"]};
         margin-top: 40px;
     }}
 
     .footer-brand {{
-        color: {C["accent"]};
+        color: {C["accent2"]};
         font-size: 15px;
         font-weight: 800;
-        letter-spacing: 0.5px;
     }}
 
-    /* MOBILE RESPONSIVENESS */
     @media (max-width: 640px) {{
-        .block-container {{
-            padding-top: 1rem;
-        }}
-        .hero {{
-            padding: 26px 16px;
-        }}
-        .feature-card {{
-            margin-bottom: 12px;
+        .hero-3d:hover, .feature-card-3d:hover {{
+            transform: none;
         }}
         .result-score {{
-            font-size: 46px;
-        }}
-        .question-header {{
-            padding: 16px 16px 10px 16px;
-        }}
-        div[data-testid="stRadio"] > div[role="radiogroup"] {{
-            padding: 6px 16px 16px 16px;
+            font-size: 48px;
         }}
     }}
     </style>
@@ -595,7 +577,7 @@ with st.sidebar:
             <div class="brand-mark">Q</div>
             <div>
                 <div class="brand-name">Quizero AI</div>
-                <div class="brand-tagline">LEARN SMARTER. TEST BETTER.</div>
+                <div class="brand-tagline">3D SMART LEARNING</div>
             </div>
         </div>
         """,
@@ -759,8 +741,8 @@ if st.session_state.quiz_data is None:
 
     st.markdown(
         """
-        <div class="hero">
-            <div class="hero-badge">✨ AI-POWERED LEARNING PLATFORM</div>
+        <div class="hero-3d">
+            <div class="hero-badge">✨ 3D INTERACTIVE LEARNING</div>
             <div class="hero-title">Make Knowledge Your Strength.</div>
             <div class="hero-description">
                 Generate tailored multiple-choice quizzes on any subject in seconds, test your understanding, and master concepts with instant feedback.
@@ -781,8 +763,8 @@ if st.session_state.quiz_data is None:
         with column:
             st.markdown(
                 f"""
-                <div class="feature-card">
-                    <div class="feature-icon">{feature[0]}</div>
+                <div class="feature-card-3d">
+                    <div class="feature-icon-3d">{feature[0]}</div>
                     <div class="feature-title">{feature[1]}</div>
                     <div class="feature-description">{feature[2]}</div>
                 </div>
@@ -880,7 +862,7 @@ elif not st.session_state.submitted:
         for index, q in enumerate(questions):
             st.markdown(
                 f"""
-                <div class="question-header">
+                <div class="question-header-3d">
                     <div class="question-number">Question {index + 1} of {len(questions)}</div>
                     <div class="question-text">{html.escape(q["question"])}</div>
                 </div>
@@ -929,7 +911,7 @@ else:
 
     st.markdown(
         f"""
-        <div class="result-hero">
+        <div class="result-hero-3d">
             <div class="result-score">{percentage:.0f}%</div>
             <h2 style="margin-top: 10px; margin-bottom: 4px;">Quiz Completed!</h2>
             <div class="result-subtitle">
@@ -985,7 +967,7 @@ else:
 
         st.markdown(
             f"""
-            <div class="review-card">
+            <div class="review-card-3d">
                 <div class="question-number">Question {index + 1}</div>
                 <div class="question-text">{safe_question}</div>
                 {answer_html}
