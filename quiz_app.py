@@ -14,13 +14,121 @@ MODEL_NAME = "openai/gpt-oss-120b"
 
 # Page Configuration
 st.set_page_config(
-    page_title="AI Quiz Generator",
+    page_title="Quizero AI",
     page_icon="🧠",
-    layout="centered"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
-st.title("🧠 AI Quiz Generator")
-st.caption(f"Powered by Groq | Model: {MODEL_NAME}")
+
+# Custom CSS
+st.markdown("""
+<style>
+    .stApp {
+        background-color: #0b1020;
+        color: #f1f5f9;
+    }
+
+    .block-container {
+        max-width: 1050px;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+    }
+
+    h1, h2, h3 {
+        color: #f8fafc !important;
+    }
+
+    .hero {
+        background: linear-gradient(120deg, #171c3b, #30245e);
+        padding: 35px;
+        border-radius: 20px;
+        border: 1px solid #443b78;
+        margin-bottom: 30px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        margin-bottom: 8px;
+        color: white !important;
+    }
+
+    .hero p {
+        color: #c4c9e8;
+        font-size: 16px;
+    }
+
+    .section-card {
+        background: #151d32;
+        padding: 24px;
+        border-radius: 16px;
+        border: 1px solid #293653;
+        margin-bottom: 20px;
+    }
+
+    .question-card {
+        background: #151d32;
+        padding: 22px;
+        border-radius: 14px;
+        border: 1px solid #293653;
+        margin: 15px 0;
+    }
+
+    .question-number {
+        color: #a78bfa;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .result-card {
+        background: linear-gradient(120deg, #202c4b, #30245e);
+        padding: 28px;
+        border-radius: 18px;
+        border: 1px solid #57468f;
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .result-score {
+        font-size: 45px;
+        font-weight: bold;
+        color: #c4b5fd;
+    }
+
+    .result-label {
+        color: #cbd5e1;
+        font-size: 16px;
+    }
+
+    [data-testid="stSidebar"] {
+        background-color: #11182a;
+    }
+
+    .stButton > button {
+        border-radius: 10px;
+        font-weight: 600;
+        min-height: 45px;
+    }
+
+    .stTextArea textarea,
+    .stTextInput input {
+        background-color: #151d32 !important;
+        color: white !important;
+        border-radius: 10px;
+    }
+
+    .stRadio label {
+        color: #e2e8f0 !important;
+    }
+
+    .footer {
+        text-align: center;
+        color: #64748b;
+        padding: 25px;
+        font-size: 13px;
+    }
+</style>
+""", unsafe_allow_html=True)
 
 
 # Session State
@@ -34,9 +142,14 @@ if "user_answers" not in st.session_state:
     st.session_state.user_answers = {}
 
 
-# Sidebar Settings
+# Sidebar
 with st.sidebar:
-    st.header("⚙️ Settings")
+    st.markdown("## 🧠 Quizero AI")
+    st.caption("Your AI-powered learning companion")
+
+    st.divider()
+
+    st.markdown("### ⚙️ Settings")
 
     api_key = st.text_input(
         "Groq API Key",
@@ -52,37 +165,30 @@ with st.sidebar:
     )
 
     st.markdown(
-        "[Get Groq API Key](https://console.groq.com/keys)"
+        "[Get your API Key](https://console.groq.com/keys)"
     )
 
+    st.divider()
 
-# Quiz Configuration
-st.subheader("📝 Create Your Quiz")
-
-topic = st.text_area(
-    "Enter a Topic or Paste Study Text:",
-    placeholder="Example: Python Programming, Artificial Intelligence...",
-    height=120
-)
-
-col1, col2 = st.columns(2)
-
-with col1:
-    num_questions = st.slider(
-        "Number of Questions",
-        min_value=3,
-        max_value=10,
-        value=5
-    )
-
-with col2:
-    difficulty = st.selectbox(
-        "Difficulty Level",
-        ["Easy", "Medium", "Hard"]
-    )
+    st.markdown("### ✨ Features")
+    st.write("• AI-generated quizzes")
+    st.write("• Multiple difficulty levels")
+    st.write("• Instant score calculation")
+    st.write("• Detailed answer explanations")
 
 
-# Generate Quiz Function
+# Hero Section
+st.markdown("""
+<div class="hero">
+    <h1>🧠 Quizero AI</h1>
+    <p>Your personal AI quiz generator.</p>
+    <p>Create quizzes, test your knowledge, and improve your learning
+    with the power of Artificial Intelligence.</p>
+</div>
+""", unsafe_allow_html=True)
+
+
+# Quiz Generation Function
 def generate_quiz(client, topic, num_questions, difficulty):
 
     prompt = f"""
@@ -134,11 +240,8 @@ def generate_quiz(client, topic, num_questions, difficulty):
         temperature=0.7
     )
 
-    data = json.loads(
-        response.choices[0].message.content
-    )
+    data = json.loads(response.choices[0].message.content)
 
-    # Validate quiz structure
     questions = data.get("questions")
 
     if not isinstance(questions, list):
@@ -163,22 +266,53 @@ def generate_quiz(client, topic, num_questions, difficulty):
     return data
 
 
-# Generate Quiz Button
+# Quiz Creation Section
+st.markdown("## ✨ Create Your Quiz")
+st.caption("Enter a topic or paste your study material to get started.")
+
+st.markdown('<div class="section-card">', unsafe_allow_html=True)
+
+topic = st.text_area(
+    "📚 Topic or Study Material",
+    placeholder="Example: Python Programming, Database Management System, Artificial Intelligence...",
+    height=130
+)
+
+col1, col2 = st.columns(2)
+
+with col1:
+    num_questions = st.slider(
+        "Number of Questions",
+        min_value=3,
+        max_value=10,
+        value=5
+    )
+
+with col2:
+    difficulty = st.selectbox(
+        "Difficulty Level",
+        ["Easy", "Medium", "Hard"]
+    )
+
+st.markdown('</div>', unsafe_allow_html=True)
+
+
+# Generate Button
 if st.button(
-    "🚀 Generate Quiz",
+    "🚀 Generate My Quiz",
     type="primary",
     use_container_width=True
 ):
 
     if not api_key.strip():
-        st.error("Please enter your Groq API Key.")
+        st.error("Please enter your Groq API Key in Settings.")
 
     elif not topic.strip():
-        st.warning("Please enter a topic or study text.")
+        st.warning("Please enter a topic or study material.")
 
     else:
         try:
-            with st.spinner("Generating your quiz..."):
+            with st.spinner("✨ Quizero AI is preparing your quiz..."):
 
                 client = Groq(api_key=api_key.strip())
 
@@ -193,7 +327,7 @@ if st.button(
                 st.session_state.submitted = False
                 st.session_state.user_answers = {}
 
-            st.success("Quiz generated successfully!")
+            st.success("Your quiz is ready!")
 
         except Exception as e:
             st.session_state.quiz_data = None
@@ -203,11 +337,13 @@ if st.button(
             st.error(f"Error generating quiz: {e}")
 
 
-# Display Quiz
+# Quiz Display
 if st.session_state.quiz_data:
 
     st.divider()
-    st.subheader("📚 Your Quiz")
+
+    st.markdown("## 📝 Your Quiz")
+    st.caption("Select one correct answer for each question.")
 
     questions = st.session_state.quiz_data["questions"]
 
@@ -218,20 +354,26 @@ if st.session_state.quiz_data:
         for idx, q in enumerate(questions):
 
             st.markdown(
-                f"**Q{idx + 1}. {q['question']}**"
+                f"""
+                <div class="question-card">
+                    <span class="question-number">
+                        QUESTION {idx + 1} OF {len(questions)}
+                    </span>
+                    <h3>{q['question']}</h3>
+                </div>
+                """,
+                unsafe_allow_html=True
             )
 
             selected_answers[idx] = st.radio(
-                "Choose your answer:",
+                f"Choose your answer for Question {idx + 1}:",
                 q["options"],
                 key=f"question_{idx}",
                 index=None
             )
 
-            st.write("")
-
         submitted = st.form_submit_button(
-            "✅ Submit Answers",
+            "✅ Submit My Answers",
             use_container_width=True
         )
 
@@ -249,7 +391,8 @@ if st.session_state.quiz_data:
     if st.session_state.submitted:
 
         st.divider()
-        st.header("📊 Quiz Results")
+
+        st.markdown("## 📊 Your Results")
 
         score = 0
 
@@ -259,54 +402,81 @@ if st.session_state.quiz_data:
             correct = q["answer"]
 
             if selected == correct:
-
                 score += 1
-
-                st.success(
-                    f"Q{idx + 1}: Correct! Your answer: {selected}"
-                )
-
-            else:
-
-                st.error(
-                    f"Q{idx + 1}: Incorrect. "
-                    f"Your answer: {selected}"
-                )
-
-                st.write(
-                    f"Correct answer: **{correct}**"
-                )
-
-            st.info(
-                f"💡 Explanation: {q['explanation']}"
-            )
 
         percentage = (score / len(questions)) * 100
 
-        st.divider()
-
-        st.metric(
-            "Final Score",
-            f"{score} / {len(questions)}"
+        st.markdown(
+            f"""
+            <div class="result-card">
+                <div class="result-label">YOUR FINAL SCORE</div>
+                <div class="result-score">{score}/{len(questions)}</div>
+                <div class="result-label">{percentage:.1f}% Accuracy</div>
+            </div>
+            """,
+            unsafe_allow_html=True
         )
 
         st.progress(percentage / 100)
 
-        st.write(
-            f"**Your Percentage: {percentage:.1f}%**"
-        )
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            st.metric("Total Questions", len(questions))
+
+        with col2:
+            st.metric("Correct Answers", score)
+
+        with col3:
+            st.metric("Incorrect Answers", len(questions) - score)
 
         if percentage >= 80:
-            st.success("Excellent performance! 🎉")
+            st.success("🎉 Excellent performance! Keep it up!")
 
         elif percentage >= 50:
-            st.info("Good effort! Keep practicing. 👍")
+            st.info("👍 Good effort! Keep practicing.")
 
         else:
-            st.warning("Keep learning and try again! 💪")
+            st.warning("💪 Keep learning. You can do better!")
 
-        if st.button("🔄 Create New Quiz"):
+        st.divider()
+
+        st.markdown("## 📖 Answer Review")
+
+        for idx, q in enumerate(questions):
+
+            selected = st.session_state.user_answers[idx]
+            correct = q["answer"]
+
+            with st.expander(f"Question {idx + 1}: {q['question']}"):
+
+                if selected == correct:
+                    st.success(f"Correct! Your answer: {selected}")
+
+                else:
+                    st.error(f"Incorrect. Your answer: {selected}")
+                    st.info(f"Correct answer: {correct}")
+
+                st.markdown("**💡 Explanation**")
+                st.write(q["explanation"])
+
+        st.divider()
+
+        if st.button(
+            "🔄 Create a New Quiz",
+            use_container_width=True
+        ):
             st.session_state.quiz_data = None
             st.session_state.submitted = False
             st.session_state.user_answers = {}
             st.rerun()
+
+
+# Footer
+st.markdown("""
+<div class="footer">
+    Made with ❤️ using Streamlit and Groq AI
+    <br>
+    © 2026 Quizero AI
+</div>
+""", unsafe_allow_html=True)
