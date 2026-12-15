@@ -35,7 +35,7 @@ if "theme" not in st.session_state:
     st.session_state.theme = "Dark"
 
 
-# Sidebar
+# Sidebar Settings
 with st.sidebar:
 
     st.markdown("## 🧠 Quizero AI")
@@ -46,7 +46,7 @@ with st.sidebar:
     st.markdown("### 🎨 Appearance")
 
     st.radio(
-        "Choose your theme",
+        "Select Theme",
         ["Dark", "Light"],
         horizontal=True,
         key="theme"
@@ -82,7 +82,7 @@ with st.sidebar:
     st.write("• Detailed answer explanations")
 
 
-# Theme Configuration
+# Theme Colors
 if st.session_state.theme == "Dark":
 
     background = "#0B1020"
@@ -93,9 +93,9 @@ if st.session_state.theme == "Dark":
     border = "#293653"
     accent = "#8B6CEF"
     accent_light = "#C4B5FD"
-    result_bg = "linear-gradient(120deg, #202C4B, #30245E)"
     input_bg = "#151D32"
     input_text = "#FFFFFF"
+    result_bg = "linear-gradient(120deg, #202C4B, #30245E)"
 
 else:
 
@@ -107,15 +107,16 @@ else:
     border = "#E2D9F3"
     accent = "#7656D8"
     accent_light = "#6D4CC3"
-    result_bg = "linear-gradient(120deg, #EDE9FE, #DDD6FE)"
     input_bg = "#FFFFFF"
     input_text = "#241B3B"
+    result_bg = "linear-gradient(120deg, #EDE9FE, #DDD6FE)"
 
 
 # Custom CSS
 st.markdown(f"""
 <style>
 
+    /* Main application */
     .stApp {{
         background-color: {background};
         color: {text};
@@ -127,19 +128,18 @@ st.markdown(f"""
         padding-bottom: 3rem;
     }}
 
+    /* Text colors */
     h1, h2, h3, h4, p, label {{
         color: {text};
     }}
 
+    /* Sidebar */
     [data-testid="stSidebar"] {{
         background-color: {sidebar};
         border-right: 1px solid {border};
     }}
 
-    [data-testid="stSidebar"] * {{
-        color: {text};
-    }}
-
+    /* Hero section */
     .hero {{
         background: linear-gradient(120deg, #171C3B, #30245E);
         padding: 35px;
@@ -159,16 +159,80 @@ st.markdown(f"""
         font-size: 16px;
     }}
 
-    .section-card {{
-        background: {card};
-        padding: 24px;
-        border-radius: 16px;
-        border: 1px solid {border};
-        margin-bottom: 20px;
+    /* Section heading */
+    .section-heading {{
+        font-size: 25px;
+        font-weight: 700;
+        margin-top: 20px;
+        margin-bottom: 5px;
+        color: {text};
     }}
 
+    /* Input fields */
+    .stTextArea textarea {{
+        background-color: {input_bg} !important;
+        color: {input_text} !important;
+        border: 1px solid {border} !important;
+        border-radius: 10px !important;
+        caret-color: {accent} !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }}
+
+    .stTextArea textarea:focus {{
+        border: 1px solid {accent} !important;
+        box-shadow: 0 0 0 1px {accent} !important;
+    }}
+
+    .stTextArea textarea::placeholder {{
+        color: {muted} !important;
+        opacity: 1 !important;
+    }}
+
+    .stTextInput input {{
+        background-color: {input_bg} !important;
+        color: {input_text} !important;
+        border: 1px solid {border} !important;
+        border-radius: 10px !important;
+        caret-color: {accent} !important;
+    }}
+
+    /* Select box */
+    .stSelectbox div[data-baseweb="select"] > div {{
+        background-color: {input_bg};
+        border-color: {border};
+        border-radius: 10px;
+    }}
+
+    /* Slider */
+    .stSlider [data-baseweb="slider"] {{
+        color: {accent};
+    }}
+
+    /* Buttons */
+    .stButton > button,
+    .stFormSubmitButton > button {{
+        border-radius: 10px;
+        font-weight: 600;
+        min-height: 45px;
+        border: 1px solid {accent};
+        transition: 0.2s ease;
+    }}
+
+    .stButton > button[kind="primary"] {{
+        background-color: {accent};
+        color: #FFFFFF;
+    }}
+
+    .stButton > button:hover,
+    .stFormSubmitButton > button:hover {{
+        border-color: {accent};
+        color: {accent};
+    }}
+
+    /* Question cards */
     .question-card {{
-        background: {card};
+        background-color: {card};
         padding: 22px;
         border-radius: 14px;
         border: 1px solid {border};
@@ -178,7 +242,8 @@ st.markdown(f"""
     .question-number {{
         color: {accent_light} !important;
         font-weight: bold;
-        font-size: 14px;
+        font-size: 13px;
+        letter-spacing: 1px;
     }}
 
     .question-card h3 {{
@@ -186,6 +251,12 @@ st.markdown(f"""
         font-size: 19px;
     }}
 
+    /* Radio options */
+    .stRadio label {{
+        color: {text} !important;
+    }}
+
+    /* Result card */
     .result-card {{
         background: {result_bg};
         padding: 28px;
@@ -206,35 +277,7 @@ st.markdown(f"""
         font-size: 16px;
     }}
 
-    .stButton > button {{
-        border-radius: 10px;
-        font-weight: 600;
-        min-height: 45px;
-        border: 1px solid {accent};
-    }}
-
-    .stButton > button[kind="primary"] {{
-        background-color: {accent};
-        color: #FFFFFF;
-    }}
-
-    .stTextArea textarea,
-    .stTextInput input {{
-        background-color: {input_bg} !important;
-        color: {input_text} !important;
-        border-radius: 10px;
-        border: 1px solid {border};
-    }}
-
-    .stSelectbox div[data-baseweb="select"] > div {{
-        background-color: {input_bg};
-        border-color: {border};
-    }}
-
-    .stRadio label {{
-        color: {text} !important;
-    }}
-
+    /* Metrics */
     [data-testid="stMetric"] {{
         background-color: {card};
         border: 1px solid {border};
@@ -247,12 +290,14 @@ st.markdown(f"""
         color: {text} !important;
     }}
 
+    /* Expanders */
     [data-testid="stExpander"] {{
         background-color: {card};
         border: 1px solid {border};
         border-radius: 12px;
     }}
 
+    /* Footer */
     .footer {{
         text-align: center;
         color: {muted};
@@ -273,8 +318,10 @@ st.markdown("""
 <div class="hero">
     <h1>🧠 Quizero AI</h1>
     <p>Your personal AI quiz generator.</p>
-    <p>Create quizzes, test your knowledge, and improve your learning
-    with the power of Artificial Intelligence.</p>
+    <p>
+        Create quizzes, test your knowledge, and improve your learning
+        with the power of Artificial Intelligence.
+    </p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -331,7 +378,9 @@ def generate_quiz(client, topic, num_questions, difficulty):
         temperature=0.7
     )
 
-    data = json.loads(response.choices[0].message.content)
+    data = json.loads(
+        response.choices[0].message.content
+    )
 
     questions = data.get("questions")
 
@@ -339,43 +388,62 @@ def generate_quiz(client, topic, num_questions, difficulty):
         raise ValueError("Invalid quiz format.")
 
     if len(questions) != num_questions:
-        raise ValueError("AI generated an incorrect number of questions.")
+        raise ValueError(
+            "AI generated an incorrect number of questions."
+        )
 
     for q in questions:
 
         if not all(
             key in q
-            for key in ["question", "options", "answer", "explanation"]
+            for key in [
+                "question",
+                "options",
+                "answer",
+                "explanation"
+            ]
         ):
-            raise ValueError("A question is missing required fields.")
+            raise ValueError(
+                "A question is missing required fields."
+            )
 
         if not isinstance(q["options"], list) or len(q["options"]) != 4:
-            raise ValueError("Each question must have four options.")
+            raise ValueError(
+                "Each question must have four options."
+            )
 
         if q["answer"] not in q["options"]:
-            raise ValueError("Correct answer does not match any option.")
+            raise ValueError(
+                "Correct answer does not match any option."
+            )
 
     return data
 
 
 # Quiz Creation Section
-st.markdown("## ✨ Create Your Quiz")
+st.markdown(
+    '<div class="section-heading">✨ Create Your Quiz</div>',
+    unsafe_allow_html=True
+)
 
 st.caption(
     "Enter a topic or paste your study material to get started."
 )
 
-st.markdown(
-    '<div class="section-card">',
-    unsafe_allow_html=True
-)
 
+# Topic Input
 topic = st.text_area(
     "📚 Topic or Study Material",
-    placeholder="Example: Python Programming, Database Management System, Artificial Intelligence...",
-    height=130
+    placeholder=(
+        "Example: Python Programming, Database Management System, "
+        "Artificial Intelligence..."
+    ),
+    height=130,
+    key="topic_input"
 )
 
+
+# Quiz Settings
 col1, col2 = st.columns(2)
 
 with col1:
@@ -394,8 +462,6 @@ with col2:
         ["Easy", "Medium", "Hard"]
     )
 
-st.markdown('</div>', unsafe_allow_html=True)
-
 
 # Generate Quiz Button
 if st.button(
@@ -406,19 +472,27 @@ if st.button(
 
     if not api_key.strip():
 
-        st.error("Please enter your Groq API Key in Settings.")
+        st.error(
+            "Please enter your Groq API Key in Settings."
+        )
 
     elif not topic.strip():
 
-        st.warning("Please enter a topic or study material.")
+        st.warning(
+            "Please enter a topic or study material."
+        )
 
     else:
 
         try:
 
-            with st.spinner("✨ Quizero AI is preparing your quiz..."):
+            with st.spinner(
+                "✨ Quizero AI is preparing your quiz..."
+            ):
 
-                client = Groq(api_key=api_key.strip())
+                client = Groq(
+                    api_key=api_key.strip()
+                )
 
                 quiz = generate_quiz(
                     client,
@@ -431,7 +505,9 @@ if st.button(
                 st.session_state.submitted = False
                 st.session_state.user_answers = {}
 
-            st.success("Your quiz is ready!")
+            st.success(
+                "Your quiz is ready!"
+            )
 
         except Exception as e:
 
@@ -439,7 +515,9 @@ if st.button(
             st.session_state.submitted = False
             st.session_state.user_answers = {}
 
-            st.error(f"Error generating quiz: {e}")
+            st.error(
+                f"Error generating quiz: {e}"
+            )
 
 
 # Quiz Display
@@ -449,7 +527,9 @@ if st.session_state.quiz_data:
 
     st.markdown("## 📝 Your Quiz")
 
-    st.caption("Select one correct answer for each question.")
+    st.caption(
+        "Select one correct answer for each question."
+    )
 
     questions = st.session_state.quiz_data["questions"]
 
@@ -517,28 +597,44 @@ if st.session_state.quiz_data:
             if selected == correct:
                 score += 1
 
-        percentage = (score / len(questions)) * 100
+        percentage = (
+            score / len(questions)
+        ) * 100
 
         st.markdown(
             f"""
             <div class="result-card">
-                <div class="result-label">YOUR FINAL SCORE</div>
-                <div class="result-score">{score}/{len(questions)}</div>
-                <div class="result-label">{percentage:.1f}% Accuracy</div>
+                <div class="result-label">
+                    YOUR FINAL SCORE
+                </div>
+                <div class="result-score">
+                    {score}/{len(questions)}
+                </div>
+                <div class="result-label">
+                    {percentage:.1f}% Accuracy
+                </div>
             </div>
             """,
             unsafe_allow_html=True
         )
 
-        st.progress(percentage / 100)
+        st.progress(
+            percentage / 100
+        )
 
         col1, col2, col3 = st.columns(3)
 
         with col1:
-            st.metric("Total Questions", len(questions))
+            st.metric(
+                "Total Questions",
+                len(questions)
+            )
 
         with col2:
-            st.metric("Correct Answers", score)
+            st.metric(
+                "Correct Answers",
+                score
+            )
 
         with col3:
             st.metric(
@@ -548,15 +644,21 @@ if st.session_state.quiz_data:
 
         if percentage >= 80:
 
-            st.success("🎉 Excellent performance! Keep it up!")
+            st.success(
+                "🎉 Excellent performance! Keep it up!"
+            )
 
         elif percentage >= 50:
 
-            st.info("👍 Good effort! Keep practicing.")
+            st.info(
+                "👍 Good effort! Keep practicing."
+            )
 
         else:
 
-            st.warning("💪 Keep learning. You can do better!")
+            st.warning(
+                "💪 Keep learning. You can do better!"
+            )
 
         st.divider()
 
@@ -589,7 +691,9 @@ if st.session_state.quiz_data:
 
                 st.markdown("**💡 Explanation**")
 
-                st.write(q["explanation"])
+                st.write(
+                    q["explanation"]
+                )
 
         st.divider()
 
