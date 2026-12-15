@@ -83,50 +83,81 @@ C = THEMES[st.session_state.theme]
 st.markdown(
     f"""
     <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-    @import url(
-        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'
-    );
-
-    html, body, [class*="css"] {{
-        font-family: 'Inter', sans-serif;
+    :root {{
+        --bg: {C["bg"]};
+        --sidebar: {C["sidebar"]};
+        --card: {C["card"]};
+        --card2: {C["card2"]};
+        --text: {C["text"]};
+        --muted: {C["muted"]};
+        --border: {C["border"]};
+        --accent: {C["accent"]};
+        --accent2: {C["accent2"]};
+        --input: {C["input"]};
+        --success: {C["success"]};
+        --danger: {C["danger"]};
     }}
 
-    .stApp {{
-        background: {C["bg"]};
-        color: {C["text"]};
+    /* GENERAL */
+
+    html, body, [class*="css"] {{
+        font-family: 'Inter', sans-serif !important;
+    }}
+
+    .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"] {{
+        background: var(--bg) !important;
+        color: var(--text) !important;
     }}
 
     [data-testid="stHeader"] {{
-        background: transparent;
+        background: transparent !important;
     }}
+
+    [data-testid="stMainBlockContainer"] {{
+        max-width: 1180px !important;
+        padding-top: 2.5rem !important;
+        padding-bottom: 2rem !important;
+    }}
+
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] li,
+    [data-testid="stMarkdownContainer"] span {{
+        color: var(--text);
+    }}
+
+    h1, h2, h3, h4, h5, h6 {{
+        color: var(--text) !important;
+        font-family: 'Inter', sans-serif !important;
+    }}
+
+    /* SIDEBAR */
 
     [data-testid="stSidebar"] {{
-        background: {C["sidebar"]};
-        border-right: 1px solid {C["border"]};
+        background: var(--sidebar) !important;
+        border-right: 1px solid var(--border) !important;
     }}
 
-    [data-testid="stSidebar"] * {{
-        color: {C["text"]};
+    [data-testid="stSidebar"] > div:first-child {{
+        background: var(--sidebar) !important;
     }}
 
-    h1, h2, h3, h4, p, label {{
-        color: {C["text"]};
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {{
+        color: var(--text) !important;
     }}
 
-    .block-container {{
-        max-width: 1150px;
-        padding-top: 2rem;
-        padding-bottom: 2rem;
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{
+        color: var(--muted) !important;
     }}
-
-    /* BRANDING */
 
     .brand-wrapper {{
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 8px 0 18px 0;
+        gap: 13px;
+        padding: 12px 0 20px;
     }}
 
     .brand-mark {{
@@ -137,30 +168,26 @@ st.markdown(
         display: flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(
-            135deg,
-            {C["accent"]},
-            {C["accent2"]}
-        );
-        color: #FFFFFF;
-        font-size: 28px;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: #FFFFFF !important;
+        font-size: 27px;
         font-weight: 800;
         box-shadow: 0 5px 18px rgba(118, 86, 216, 0.25);
     }}
 
     .brand-name {{
-        font-size: 23px;
+        font-size: 22px;
         font-weight: 800;
-        letter-spacing: -1px;
-        color: {C["text"]};
+        letter-spacing: -0.8px;
+        color: var(--text) !important;
         line-height: 1.2;
     }}
 
     .brand-tagline {{
         font-size: 9px;
-        letter-spacing: 1.3px;
+        letter-spacing: 1.2px;
         font-weight: 700;
-        color: {C["muted"]};
+        color: var(--muted) !important;
         margin-top: 5px;
     }}
 
@@ -168,127 +195,203 @@ st.markdown(
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 1.3px;
-        color: {C["muted"]};
+        color: var(--muted) !important;
         text-transform: uppercase;
-        margin-top: 10px;
+        margin: 10px 0;
     }}
 
-    /* HERO SECTION */
+    /* HERO */
 
     .hero {{
-        background: linear-gradient(
-            135deg,
-            {C["card"]},
-            {C["card2"]}
-        );
-        border: 1px solid {C["border"]};
-        border-radius: 23px;
-        padding: 48px 22px;
+        background:
+            radial-gradient(circle at 15% 10%, rgba(152,117,245,0.17), transparent 35%),
+            linear-gradient(135deg, var(--card), var(--card2));
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 55px 25px;
         text-align: center;
-        margin-bottom: 32px;
-        position: relative;
+        margin-bottom: 38px;
         overflow: hidden;
     }}
 
     .hero-badge {{
         display: inline-block;
-        padding: 8px 15px;
+        padding: 8px 16px;
         border-radius: 30px;
-        background: {C["card2"]};
-        color: {C["accent"]};
+        background: var(--card2);
+        border: 1px solid var(--border);
+        color: var(--accent) !important;
         font-size: 10px;
         font-weight: 800;
         letter-spacing: 1.5px;
     }}
 
     .hero-title {{
-        font-size: clamp(32px, 5vw, 49px);
+        font-size: clamp(34px, 5vw, 52px);
         font-weight: 800;
-        letter-spacing: -1.8px;
-        line-height: 1.2;
-        margin-top: 20px;
-        background: linear-gradient(
-            90deg,
-            {C["accent"]},
-            {C["accent2"]}
-        );
+        letter-spacing: -2px;
+        line-height: 1.18;
+        margin-top: 22px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }}
 
     .hero-description {{
-        color: {C["muted"]};
+        color: var(--muted) !important;
         font-size: 14px;
         line-height: 1.9;
-        margin-top: 15px;
+        margin-top: 17px;
     }}
 
     /* SECTION HEADINGS */
 
     .section-heading {{
-        font-size: 23px;
+        font-size: 25px;
         font-weight: 800;
-        margin-top: 10px;
-        margin-bottom: 5px;
-        color: {C["text"]};
+        letter-spacing: -0.7px;
+        color: var(--text) !important;
+        margin: 15px 0 6px;
     }}
 
     .section-description {{
         font-size: 13px;
-        color: {C["muted"]};
-        margin-bottom: 20px;
-        line-height: 1.7;
+        color: var(--muted) !important;
+        line-height: 1.8;
+        margin-bottom: 22px;
     }}
 
     /* FEATURE CARDS */
 
     .feature-card {{
-        background: {C["card"]};
-        border: 1px solid {C["border"]};
+        height: 100%;
+        min-height: 150px;
+        box-sizing: border-box;
+        background: var(--card);
+        border: 1px solid var(--border);
         border-radius: 17px;
-        padding: 21px;
-        min-height: 145px;
-        transition: 0.2s;
+        padding: 22px;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }}
+
+    .feature-card:hover {{
+        transform: translateY(-3px);
+        border-color: var(--accent);
     }}
 
     .feature-icon {{
         font-size: 25px;
-        margin-bottom: 13px;
+        margin-bottom: 15px;
     }}
 
     .feature-title {{
-        color: {C["text"]};
-        font-size: 14px;
+        color: var(--text) !important;
+        font-size: 15px;
         font-weight: 700;
     }}
 
     .feature-description {{
-        color: {C["muted"]};
+        color: var(--muted) !important;
         font-size: 12px;
         line-height: 1.7;
-        margin-top: 7px;
+        margin-top: 8px;
+    }}
+
+    /* QUIZ SETUP PANEL */
+
+    [data-testid="stVerticalBlockBorderWrapper"] {{
+        background: var(--card) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 18px !important;
+        padding: 22px !important;
+    }}
+
+    /* INPUTS */
+
+    [data-testid="stTextArea"] textarea,
+    [data-testid="stTextInput"] input {{
+        background: var(--input) !important;
+        color: var(--text) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 11px !important;
+    }}
+
+    [data-testid="stTextArea"] textarea:focus,
+    [data-testid="stTextInput"] input:focus {{
+        border-color: var(--accent) !important;
+        box-shadow: 0 0 0 1px var(--accent) !important;
+    }}
+
+    [data-testid="stTextArea"] textarea::placeholder {{
+        color: var(--muted) !important;
+    }}
+
+    [data-testid="stSelectbox"] div[data-baseweb="select"] > div {{
+        background: var(--input) !important;
+        color: var(--text) !important;
+        border-color: var(--border) !important;
+        border-radius: 10px !important;
+    }}
+
+    [data-testid="stSelectbox"] input {{
+        color: var(--text) !important;
+    }}
+
+    [data-testid="stRadio"] label,
+    [data-testid="stSlider"] label,
+    [data-testid="stSelectbox"] label,
+    [data-testid="stTextArea"] label {{
+        color: var(--text) !important;
+    }}
+
+    [data-testid="stCaptionContainer"] {{
+        color: var(--muted) !important;
+    }}
+
+    /* BUTTONS */
+
+    .stButton > button,
+    .stFormSubmitButton > button {{
+        background: linear-gradient(100deg, var(--accent), var(--accent2)) !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 11px !important;
+        min-height: 46px;
+        font-weight: 700 !important;
+        transition: all 0.2s ease;
+    }}
+
+    .stButton > button:hover,
+    .stFormSubmitButton > button:hover {{
+        filter: brightness(1.08);
+        box-shadow: 0 5px 18px rgba(118, 86, 216, 0.2);
+        color: #FFFFFF !important;
+    }}
+
+    .stButton > button:focus,
+    .stFormSubmitButton > button:focus {{
+        box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent) !important;
     }}
 
     /* QUESTION CARDS */
 
     .question-card {{
-        background: {C["card"]};
-        border: 1px solid {C["border"]};
+        background: var(--card);
+        border: 1px solid var(--border);
         border-radius: 15px;
         padding: 20px;
-        margin-top: 20px;
-        margin-bottom: 10px;
+        margin: 20px 0 12px;
     }}
 
     .question-number {{
-        color: {C["accent"]};
+        color: var(--accent) !important;
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 1.2px;
     }}
 
     .question-text {{
-        color: {C["text"]};
+        color: var(--text) !important;
         font-size: 16px;
         font-weight: 650;
         line-height: 1.7;
@@ -298,42 +401,38 @@ st.markdown(
     /* RESULTS */
 
     .result-hero {{
-        background: linear-gradient(
-            135deg,
-            {C["card2"]},
-            {C["card"]}
-        );
-        border: 1px solid {C["border"]};
-        border-radius: 21px;
-        padding: 35px 20px;
+        background: linear-gradient(135deg, var(--card2), var(--card));
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 38px 20px;
         text-align: center;
-        margin: 20px 0;
+        margin: 22px 0;
     }}
 
     .result-score {{
-        font-size: 57px;
+        font-size: 58px;
         font-weight: 800;
-        color: {C["accent"]};
+        color: var(--accent) !important;
     }}
 
     .result-subtitle {{
-        color: {C["muted"]};
+        color: var(--muted) !important;
         font-size: 14px;
-        margin-top: 9px;
+        margin-top: 10px;
     }}
 
     .review-card {{
-        background: {C["card"]};
-        border: 1px solid {C["border"]};
+        background: var(--card);
+        border: 1px solid var(--border);
         border-radius: 15px;
-        padding: 20px;
+        padding: 21px;
         margin: 15px 0;
     }}
 
     .correct-box {{
-        background: {C["card2"]};
-        border-left: 4px solid {C["success"]};
-        color: {C["success"]};
+        background: var(--card2);
+        border-left: 4px solid var(--success);
+        color: var(--success) !important;
         border-radius: 8px;
         padding: 13px;
         margin-top: 12px;
@@ -343,9 +442,9 @@ st.markdown(
     }}
 
     .wrong-box {{
-        background: {C["card2"]};
-        border-left: 4px solid {C["danger"]};
-        color: {C["danger"]};
+        background: var(--card2);
+        border-left: 4px solid var(--danger);
+        color: var(--danger) !important;
         border-radius: 8px;
         padding: 13px;
         margin-top: 12px;
@@ -355,111 +454,60 @@ st.markdown(
     }}
 
     .explanation {{
-        color: {C["muted"]};
+        color: var(--muted) !important;
         font-size: 13px;
         line-height: 1.8;
         margin-top: 15px;
     }}
 
-    /* INPUTS */
-
-    .stTextArea textarea,
-    .stTextInput input {{
-        background: {C["input"]} !important;
-        color: {C["text"]} !important;
-        border: 1px solid {C["border"]} !important;
-        border-radius: 11px !important;
-    }}
-
-    .stTextArea textarea::placeholder {{
-        color: {C["muted"]} !important;
-    }}
-
-    .stSelectbox div[data-baseweb="select"] > div {{
-        background: {C["input"]} !important;
-        color: {C["text"]} !important;
-        border-color: {C["border"]} !important;
-        border-radius: 10px !important;
-    }}
-
-    .stRadio label {{
-        color: {C["text"]} !important;
-    }}
-
-    /* SLIDER */
-
-    .stSlider [data-baseweb="slider"] {{
-        color: {C["accent"]};
-    }}
-
-    /* BUTTONS */
-
-    .stButton > button,
-    .stFormSubmitButton > button {{
-        background: linear-gradient(
-            100deg,
-            {C["accent"]},
-            {C["accent2"]}
-        );
-        color: #FFFFFF !important;
-        border: none;
-        border-radius: 11px;
-        min-height: 46px;
-        font-weight: 700;
-        transition: 0.2s;
-    }}
-
-    .stButton > button:hover,
-    .stFormSubmitButton > button:hover {{
-        opacity: 0.88;
-        border: none;
-        color: #FFFFFF !important;
-    }}
-
     /* METRICS */
 
     [data-testid="stMetric"] {{
-        background: {C["card"]};
-        border: 1px solid {C["border"]};
-        border-radius: 14px;
-        padding: 16px;
+        background: var(--card) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 14px !important;
+        padding: 17px !important;
     }}
 
     [data-testid="stMetricLabel"] {{
-        color: {C["muted"]};
+        color: var(--muted) !important;
     }}
 
     [data-testid="stMetricValue"] {{
-        color: {C["text"]};
+        color: var(--text) !important;
     }}
 
-    /* PROGRESS */
+    /* PROGRESS BAR */
 
     [data-testid="stProgressBar"] > div {{
-        background-color: {C["border"]};
+        background: var(--border) !important;
+        border-radius: 20px;
     }}
 
     [data-testid="stProgressBar"] > div > div {{
-        background: linear-gradient(
-            90deg,
-            {C["accent"]},
-            {C["accent2"]}
-        );
+        background: linear-gradient(90deg, var(--accent), var(--accent2)) !important;
+        border-radius: 20px;
+    }}
+
+    /* DIVIDERS */
+
+    hr {{
+        border-color: var(--border) !important;
     }}
 
     /* FOOTER */
 
     .footer {{
         text-align: center;
-        color: {C["muted"]};
-        padding: 38px 0 12px;
+        color: var(--muted) !important;
+        padding: 42px 0 15px;
         font-size: 12px;
         line-height: 1.9;
     }}
 
     .footer-brand {{
-        color: {C["accent"]};
-        font-size: 16px;
+        color: var(--accent) !important;
+        font-size: 17px;
         font-weight: 800;
         letter-spacing: -0.5px;
     }}
@@ -467,42 +515,46 @@ st.markdown(
     /* MOBILE */
 
     @media (max-width: 640px) {{
-
-        .block-container {{
-            padding-top: 1rem;
+        [data-testid="stMainBlockContainer"] {{
+            padding: 1rem 1rem 2rem !important;
         }}
 
         .hero {{
-            padding: 30px 14px;
+            padding: 32px 15px;
+            border-radius: 18px;
         }}
 
         .hero-title {{
             font-size: 34px;
+            letter-spacing: -1px;
+        }}
+
+        .hero-description {{
+            font-size: 12px;
         }}
 
         .feature-card {{
-            min-height: auto;
-            margin-bottom: 10px;
+            min-height: 125px;
+            padding: 16px;
+        }}
+
+        .question-card,
+        .review-card {{
+            padding: 15px;
         }}
 
         .result-score {{
             font-size: 44px;
         }}
 
-        .question-card {{
-            padding: 15px;
-        }}
-
-        .brand-name {{
-            font-size: 21px;
+        [data-testid="stVerticalBlockBorderWrapper"] {{
+            padding: 15px !important;
         }}
     }}
-
     </style>
     """,
     unsafe_allow_html=True
 )
-
 # =====================================================
 # SIDEBAR
 # =====================================================
