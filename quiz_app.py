@@ -12,7 +12,7 @@ load_dotenv()
 # =====================================================
 
 st.set_page_config(
-    page_title="Quizero AI | 3D Smart Quiz Platform",
+    page_title="Quizero AI | Smart Quiz Platform",
     page_icon="✨",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -577,7 +577,7 @@ with st.sidebar:
             <div class="brand-mark">Q</div>
             <div>
                 <div class="brand-name">Quizero AI</div>
-                <div class="brand-tagline">3D SMART LEARNING</div>
+                <div class="brand-tagline">LEARN SMARTER. TEST BETTER.</div>
             </div>
         </div>
         """,
@@ -742,7 +742,7 @@ if st.session_state.quiz_data is None:
     st.markdown(
         """
         <div class="hero-3d">
-            <div class="hero-badge">✨ 3D INTERACTIVE LEARNING</div>
+            <div class="hero-badge">✨ AI-POWERED LEARNING PLATFORM</div>
             <div class="hero-title">Make Knowledge Your Strength.</div>
             <div class="hero-description">
                 Generate tailored multiple-choice quizzes on any subject in seconds, test your understanding, and master concepts with instant feedback.
