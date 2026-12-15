@@ -21,116 +21,6 @@ st.set_page_config(
 )
 
 
-# Custom CSS
-st.markdown("""
-<style>
-    .stApp {
-        background-color: #0b1020;
-        color: #f1f5f9;
-    }
-
-    .block-container {
-        max-width: 1050px;
-        padding-top: 2rem;
-        padding-bottom: 3rem;
-    }
-
-    h1, h2, h3 {
-        color: #f8fafc !important;
-    }
-
-    .hero {
-        background: linear-gradient(120deg, #171c3b, #30245e);
-        padding: 35px;
-        border-radius: 20px;
-        border: 1px solid #443b78;
-        margin-bottom: 30px;
-    }
-
-    .hero h1 {
-        font-size: 42px;
-        margin-bottom: 8px;
-        color: white !important;
-    }
-
-    .hero p {
-        color: #c4c9e8;
-        font-size: 16px;
-    }
-
-    .section-card {
-        background: #151d32;
-        padding: 24px;
-        border-radius: 16px;
-        border: 1px solid #293653;
-        margin-bottom: 20px;
-    }
-
-    .question-card {
-        background: #151d32;
-        padding: 22px;
-        border-radius: 14px;
-        border: 1px solid #293653;
-        margin: 15px 0;
-    }
-
-    .question-number {
-        color: #a78bfa;
-        font-weight: bold;
-        font-size: 14px;
-    }
-
-    .result-card {
-        background: linear-gradient(120deg, #202c4b, #30245e);
-        padding: 28px;
-        border-radius: 18px;
-        border: 1px solid #57468f;
-        text-align: center;
-        margin: 20px 0;
-    }
-
-    .result-score {
-        font-size: 45px;
-        font-weight: bold;
-        color: #c4b5fd;
-    }
-
-    .result-label {
-        color: #cbd5e1;
-        font-size: 16px;
-    }
-
-    [data-testid="stSidebar"] {
-        background-color: #11182a;
-    }
-
-    .stButton > button {
-        border-radius: 10px;
-        font-weight: 600;
-        min-height: 45px;
-    }
-
-    .stTextArea textarea,
-    .stTextInput input {
-        background-color: #151d32 !important;
-        color: white !important;
-        border-radius: 10px;
-    }
-
-    .stRadio label {
-        color: #e2e8f0 !important;
-    }
-
-    .footer {
-        text-align: center;
-        color: #64748b;
-        padding: 25px;
-        font-size: 13px;
-    }
-</style>
-""", unsafe_allow_html=True)
-
-
 # Session State
 if "quiz_data" not in st.session_state:
     st.session_state.quiz_data = None
@@ -141,11 +31,26 @@ if "submitted" not in st.session_state:
 if "user_answers" not in st.session_state:
     st.session_state.user_answers = {}
 
+if "theme" not in st.session_state:
+    st.session_state.theme = "Dark"
+
 
 # Sidebar
 with st.sidebar:
+
     st.markdown("## 🧠 Quizero AI")
     st.caption("Your AI-powered learning companion")
+
+    st.divider()
+
+    st.markdown("### 🎨 Appearance")
+
+    st.radio(
+        "Choose your theme",
+        ["Dark", "Light"],
+        horizontal=True,
+        key="theme"
+    )
 
     st.divider()
 
@@ -175,6 +80,192 @@ with st.sidebar:
     st.write("• Multiple difficulty levels")
     st.write("• Instant score calculation")
     st.write("• Detailed answer explanations")
+
+
+# Theme Configuration
+if st.session_state.theme == "Dark":
+
+    background = "#0B1020"
+    sidebar = "#11182A"
+    card = "#151D32"
+    text = "#F1F5F9"
+    muted = "#A8B3C7"
+    border = "#293653"
+    accent = "#8B6CEF"
+    accent_light = "#C4B5FD"
+    result_bg = "linear-gradient(120deg, #202C4B, #30245E)"
+    input_bg = "#151D32"
+    input_text = "#FFFFFF"
+
+else:
+
+    background = "#F5F3FF"
+    sidebar = "#FFFFFF"
+    card = "#FFFFFF"
+    text = "#241B3B"
+    muted = "#64748B"
+    border = "#E2D9F3"
+    accent = "#7656D8"
+    accent_light = "#6D4CC3"
+    result_bg = "linear-gradient(120deg, #EDE9FE, #DDD6FE)"
+    input_bg = "#FFFFFF"
+    input_text = "#241B3B"
+
+
+# Custom CSS
+st.markdown(f"""
+<style>
+
+    .stApp {{
+        background-color: {background};
+        color: {text};
+    }}
+
+    .block-container {{
+        max-width: 1050px;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+    }}
+
+    h1, h2, h3, h4, p, label {{
+        color: {text};
+    }}
+
+    [data-testid="stSidebar"] {{
+        background-color: {sidebar};
+        border-right: 1px solid {border};
+    }}
+
+    [data-testid="stSidebar"] * {{
+        color: {text};
+    }}
+
+    .hero {{
+        background: linear-gradient(120deg, #171C3B, #30245E);
+        padding: 35px;
+        border-radius: 20px;
+        border: 1px solid #443B78;
+        margin-bottom: 30px;
+    }}
+
+    .hero h1 {{
+        font-size: 42px;
+        margin-bottom: 8px;
+        color: #FFFFFF !important;
+    }}
+
+    .hero p {{
+        color: #D5D0F3 !important;
+        font-size: 16px;
+    }}
+
+    .section-card {{
+        background: {card};
+        padding: 24px;
+        border-radius: 16px;
+        border: 1px solid {border};
+        margin-bottom: 20px;
+    }}
+
+    .question-card {{
+        background: {card};
+        padding: 22px;
+        border-radius: 14px;
+        border: 1px solid {border};
+        margin: 15px 0;
+    }}
+
+    .question-number {{
+        color: {accent_light} !important;
+        font-weight: bold;
+        font-size: 14px;
+    }}
+
+    .question-card h3 {{
+        color: {text} !important;
+        font-size: 19px;
+    }}
+
+    .result-card {{
+        background: {result_bg};
+        padding: 28px;
+        border-radius: 18px;
+        border: 1px solid {border};
+        text-align: center;
+        margin: 20px 0;
+    }}
+
+    .result-score {{
+        font-size: 45px;
+        font-weight: bold;
+        color: {accent_light} !important;
+    }}
+
+    .result-label {{
+        color: {muted} !important;
+        font-size: 16px;
+    }}
+
+    .stButton > button {{
+        border-radius: 10px;
+        font-weight: 600;
+        min-height: 45px;
+        border: 1px solid {accent};
+    }}
+
+    .stButton > button[kind="primary"] {{
+        background-color: {accent};
+        color: #FFFFFF;
+    }}
+
+    .stTextArea textarea,
+    .stTextInput input {{
+        background-color: {input_bg} !important;
+        color: {input_text} !important;
+        border-radius: 10px;
+        border: 1px solid {border};
+    }}
+
+    .stSelectbox div[data-baseweb="select"] > div {{
+        background-color: {input_bg};
+        border-color: {border};
+    }}
+
+    .stRadio label {{
+        color: {text} !important;
+    }}
+
+    [data-testid="stMetric"] {{
+        background-color: {card};
+        border: 1px solid {border};
+        padding: 16px;
+        border-radius: 12px;
+    }}
+
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricLabel"] {{
+        color: {text} !important;
+    }}
+
+    [data-testid="stExpander"] {{
+        background-color: {card};
+        border: 1px solid {border};
+        border-radius: 12px;
+    }}
+
+    .footer {{
+        text-align: center;
+        color: {muted};
+        padding: 25px;
+        font-size: 13px;
+    }}
+
+    hr {{
+        border-color: {border};
+    }}
+
+</style>
+""", unsafe_allow_html=True)
 
 
 # Hero Section
@@ -251,6 +342,7 @@ def generate_quiz(client, topic, num_questions, difficulty):
         raise ValueError("AI generated an incorrect number of questions.")
 
     for q in questions:
+
         if not all(
             key in q
             for key in ["question", "options", "answer", "explanation"]
@@ -268,9 +360,15 @@ def generate_quiz(client, topic, num_questions, difficulty):
 
 # Quiz Creation Section
 st.markdown("## ✨ Create Your Quiz")
-st.caption("Enter a topic or paste your study material to get started.")
 
-st.markdown('<div class="section-card">', unsafe_allow_html=True)
+st.caption(
+    "Enter a topic or paste your study material to get started."
+)
+
+st.markdown(
+    '<div class="section-card">',
+    unsafe_allow_html=True
+)
 
 topic = st.text_area(
     "📚 Topic or Study Material",
@@ -281,6 +379,7 @@ topic = st.text_area(
 col1, col2 = st.columns(2)
 
 with col1:
+
     num_questions = st.slider(
         "Number of Questions",
         min_value=3,
@@ -289,6 +388,7 @@ with col1:
     )
 
 with col2:
+
     difficulty = st.selectbox(
         "Difficulty Level",
         ["Easy", "Medium", "Hard"]
@@ -297,7 +397,7 @@ with col2:
 st.markdown('</div>', unsafe_allow_html=True)
 
 
-# Generate Button
+# Generate Quiz Button
 if st.button(
     "🚀 Generate My Quiz",
     type="primary",
@@ -305,13 +405,17 @@ if st.button(
 ):
 
     if not api_key.strip():
+
         st.error("Please enter your Groq API Key in Settings.")
 
     elif not topic.strip():
+
         st.warning("Please enter a topic or study material.")
 
     else:
+
         try:
+
             with st.spinner("✨ Quizero AI is preparing your quiz..."):
 
                 client = Groq(api_key=api_key.strip())
@@ -330,6 +434,7 @@ if st.button(
             st.success("Your quiz is ready!")
 
         except Exception as e:
+
             st.session_state.quiz_data = None
             st.session_state.submitted = False
             st.session_state.user_answers = {}
@@ -343,6 +448,7 @@ if st.session_state.quiz_data:
     st.divider()
 
     st.markdown("## 📝 Your Quiz")
+
     st.caption("Select one correct answer for each question.")
 
     questions = st.session_state.quiz_data["questions"]
@@ -379,10 +485,17 @@ if st.session_state.quiz_data:
 
         if submitted:
 
-            if any(answer is None for answer in selected_answers.values()):
-                st.warning("Please answer all questions before submitting.")
+            if any(
+                answer is None
+                for answer in selected_answers.values()
+            ):
+
+                st.warning(
+                    "Please answer all questions before submitting."
+                )
 
             else:
+
                 st.session_state.user_answers = selected_answers
                 st.session_state.submitted = True
 
@@ -428,15 +541,21 @@ if st.session_state.quiz_data:
             st.metric("Correct Answers", score)
 
         with col3:
-            st.metric("Incorrect Answers", len(questions) - score)
+            st.metric(
+                "Incorrect Answers",
+                len(questions) - score
+            )
 
         if percentage >= 80:
+
             st.success("🎉 Excellent performance! Keep it up!")
 
         elif percentage >= 50:
+
             st.info("👍 Good effort! Keep practicing.")
 
         else:
+
             st.warning("💪 Keep learning. You can do better!")
 
         st.divider()
@@ -448,16 +567,28 @@ if st.session_state.quiz_data:
             selected = st.session_state.user_answers[idx]
             correct = q["answer"]
 
-            with st.expander(f"Question {idx + 1}: {q['question']}"):
+            with st.expander(
+                f"Question {idx + 1}: {q['question']}"
+            ):
 
                 if selected == correct:
-                    st.success(f"Correct! Your answer: {selected}")
+
+                    st.success(
+                        f"Correct! Your answer: {selected}"
+                    )
 
                 else:
-                    st.error(f"Incorrect. Your answer: {selected}")
-                    st.info(f"Correct answer: {correct}")
+
+                    st.error(
+                        f"Incorrect. Your answer: {selected}"
+                    )
+
+                    st.info(
+                        f"Correct answer: {correct}"
+                    )
 
                 st.markdown("**💡 Explanation**")
+
                 st.write(q["explanation"])
 
         st.divider()
@@ -466,9 +597,11 @@ if st.session_state.quiz_data:
             "🔄 Create a New Quiz",
             use_container_width=True
         ):
+
             st.session_state.quiz_data = None
             st.session_state.submitted = False
             st.session_state.user_answers = {}
+
             st.rerun()
 
 
