@@ -572,15 +572,13 @@ def get_api_key():
 
 with st.sidebar:
     st.markdown(
-        """
-        <div class="brand-wrapper">
-            <div class="brand-mark">Q</div>
-            <div>
-                <div class="brand-name">Quizero AI</div>
-                <div class="brand-tagline">LEARN SMARTER. TEST BETTER.</div>
-            </div>
-        </div>
-        """,
+        '<div class="brand-wrapper">'
+        '<div class="brand-mark">Q</div>'
+        '<div>'
+        '<div class="brand-name">Quizero AI</div>'
+        '<div class="brand-tagline">LEARN SMARTER. TEST BETTER.</div>'
+        '</div>'
+        '</div>',
         unsafe_allow_html=True
     )
 
@@ -599,13 +597,11 @@ with st.sidebar:
 
     st.markdown('<div class="side-label">Features</div>', unsafe_allow_html=True)
     st.markdown(
-        """
-        <div class="side-item">📚 Create quizzes on any topic</div>
-        <div class="side-item">🎯 Custom difficulty levels</div>
-        <div class="side-item">📝 Practice up to 50 MCQs</div>
-        <div class="side-item">📊 Instant score analytics</div>
-        <div class="side-item">💡 Detailed explanations</div>
-        """,
+        '<div class="side-item">📚 Create quizzes on any topic</div>'
+        '<div class="side-item">🎯 Custom difficulty levels</div>'
+        '<div class="side-item">📝 Practice up to 50 MCQs</div>'
+        '<div class="side-item">📊 Instant score analytics</div>'
+        '<div class="side-item">💡 Detailed explanations</div>',
         unsafe_allow_html=True
     )
 
@@ -740,15 +736,13 @@ Required JSON structure:
 if st.session_state.quiz_data is None:
 
     st.markdown(
-        """
-        <div class="hero-3d">
-            <div class="hero-badge">✨ AI-POWERED LEARNING PLATFORM</div>
-            <div class="hero-title">Make Knowledge Your Strength.</div>
-            <div class="hero-description">
-                Generate tailored multiple-choice quizzes on any subject in seconds, test your understanding, and master concepts with instant feedback.
-            </div>
-        </div>
-        """,
+        '<div class="hero-3d">'
+        '<div class="hero-badge">✨ AI-POWERED LEARNING PLATFORM</div>'
+        '<div class="hero-title">Make Knowledge Your Strength.</div>'
+        '<div class="hero-description">'
+        'Generate tailored multiple-choice quizzes on any subject in seconds, test your understanding, and master concepts with instant feedback.'
+        '</div>'
+        '</div>',
         unsafe_allow_html=True
     )
 
@@ -762,13 +756,11 @@ if st.session_state.quiz_data is None:
     for column, feature in zip([col1, col2, col3], features):
         with column:
             st.markdown(
-                f"""
-                <div class="feature-card-3d">
-                    <div class="feature-icon-3d">{feature[0]}</div>
-                    <div class="feature-title">{feature[1]}</div>
-                    <div class="feature-description">{feature[2]}</div>
-                </div>
-                """,
+                f'<div class="feature-card-3d">'
+                f'<div class="feature-icon-3d">{feature[0]}</div>'
+                f'<div class="feature-title">{feature[1]}</div>'
+                f'<div class="feature-description">{feature[2]}</div>'
+                f'</div>',
                 unsafe_allow_html=True
             )
 
@@ -846,13 +838,11 @@ elif not st.session_state.submitted:
             st.rerun()
 
     st.markdown(
-        f"""
-        <div class="meta-bar">
-            <div class="meta-pill">Topic: <span>{html.escape(st.session_state.quiz_topic)}</span></div>
-            <div class="meta-pill">Difficulty: <span>{html.escape(st.session_state.quiz_difficulty)}</span></div>
-            <div class="meta-pill">Questions: <span>{len(questions)}</span></div>
-        </div>
-        """,
+        f'<div class="meta-bar">'
+        f'<div class="meta-pill">Topic: <span>{html.escape(st.session_state.quiz_topic, quote=False)}</span></div>'
+        f'<div class="meta-pill">Difficulty: <span>{html.escape(st.session_state.quiz_difficulty, quote=False)}</span></div>'
+        f'<div class="meta-pill">Questions: <span>{len(questions)}</span></div>'
+        f'</div>',
         unsafe_allow_html=True
     )
 
@@ -861,12 +851,10 @@ elif not st.session_state.submitted:
 
         for index, q in enumerate(questions):
             st.markdown(
-                f"""
-                <div class="question-header-3d">
-                    <div class="question-number">Question {index + 1} of {len(questions)}</div>
-                    <div class="question-text">{html.escape(q["question"])}</div>
-                </div>
-                """,
+                f'<div class="question-header-3d">'
+                f'<div class="question-number">Question {index + 1} of {len(questions)}</div>'
+                f'<div class="question-text">{html.escape(q["question"], quote=False)}</div>'
+                f'</div>',
                 unsafe_allow_html=True
             )
 
@@ -910,15 +898,13 @@ else:
     st.markdown('<div class="section-heading">Quiz Summary</div>', unsafe_allow_html=True)
 
     st.markdown(
-        f"""
-        <div class="result-hero-3d">
-            <div class="result-score">{percentage:.0f}%</div>
-            <h2 style="margin-top: 10px; margin-bottom: 4px;">Quiz Completed!</h2>
-            <div class="result-subtitle">
-                You answered <b>{correct}</b> out of <b>{total}</b> questions correctly.
-            </div>
-        </div>
-        """,
+        f'<div class="result-hero-3d">'
+        f'<div class="result-score">{percentage:.0f}%</div>'
+        f'<h2 style="margin-top: 10px; margin-bottom: 4px;">Quiz Completed!</h2>'
+        f'<div class="result-subtitle">'
+        f'You answered <b>{correct}</b> out of <b>{total}</b> questions correctly.'
+        f'</div>'
+        f'</div>',
         unsafe_allow_html=True
     )
 
@@ -952,32 +938,29 @@ else:
         correct_answer = q["correct_answer"]
         is_correct = user_answer == correct_answer
 
-        safe_question = html.escape(q["question"])
-        safe_user = html.escape(user_answer)
-        safe_correct = html.escape(correct_answer)
-        safe_explanation = html.escape(q["explanation"])
+        safe_question = html.escape(q["question"], quote=False)
+        safe_user = html.escape(user_answer, quote=False)
+        safe_correct = html.escape(correct_answer, quote=False)
+        safe_explanation = html.escape(q["explanation"], quote=False)
 
         if is_correct:
             answer_html = f'<div class="correct-box">✓ Your Answer: {safe_user}</div>'
         else:
-            answer_html = f"""
-            <div class="wrong-box">✗ Your Answer: {safe_user}</div>
-            <div class="correct-box">✓ Correct Answer: {safe_correct}</div>
-            """
+            answer_html = (
+                f'<div class="wrong-box">✗ Your Answer: {safe_user}</div>'
+                f'<div class="correct-box">✓ Correct Answer: {safe_correct}</div>'
+            )
 
-        st.markdown(
-            f"""
-            <div class="review-card-3d">
-                <div class="question-number">Question {index + 1}</div>
-                <div class="question-text">{safe_question}</div>
-                {answer_html}
-                <div class="explanation">
-                    <b>Explanation:</b> {safe_explanation}
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True
+        review_html = (
+            f'<div class="review-card-3d">'
+            f'<div class="question-number">Question {index + 1}</div>'
+            f'<div class="question-text">{safe_question}</div>'
+            f'{answer_html}'
+            f'<div class="explanation"><b>Explanation:</b> {safe_explanation}</div>'
+            f'</div>'
         )
+
+        st.markdown(review_html, unsafe_allow_html=True)
 
     st.write("")
     if st.button("↻ Start a New Quiz", use_container_width=True):
@@ -989,11 +972,9 @@ else:
 # =====================================================
 
 st.markdown(
-    """
-    <div class="footer">
-        <div class="footer-brand">QUIZERO AI</div>
-        Learn Smarter. Test Better. &nbsp;•&nbsp; © 2026 Quizero AI
-    </div>
-    """,
+    '<div class="footer">'
+    '<div class="footer-brand">QUIZERO AI</div>'
+    'Learn Smarter. Test Better. &nbsp;•&nbsp; © 2026 Quizero AI'
+    '</div>',
     unsafe_allow_html=True
 )
