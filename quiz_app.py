@@ -37,7 +37,7 @@ for key, value in DEFAULTS.items():
         st.session_state[key] = value
 
 # =====================================================
-# THEME CONFIGURATION
+# THEME CONFIGURATION (Pastel Dreamland Adventure)
 # =====================================================
 
 THEMES = {
@@ -90,6 +90,9 @@ THEMES = {
         "btn_3d": "0 6px 0 #9378E0, 0 12px 20px rgba(116, 192, 252, 0.3)",
     }
 }
+
+C = THEMES[st.session_state.theme]
+
 # =====================================================
 # 3D CUSTOM CSS
 # =====================================================
@@ -105,8 +108,8 @@ st.markdown(
 
     .stApp {{
         background:
-            radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.14), transparent 35%),
-            radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
+            radial-gradient(circle at 15% 10%, {C["glow1"]}, transparent 35%),
+            radial-gradient(circle at 85% 15%, {C["glow2"]}, transparent 35%),
             {C["bg"]};
         color: {C["text"]};
     }}
@@ -152,10 +155,10 @@ st.markdown(
         align-items: center;
         justify-content: center;
         background: linear-gradient(135deg, {C["accent"]}, {C["accent2"]});
-        color: #FFFFFF !important;
+        color: {C["btn_text"]} !important;
         font-size: 24px;
         font-weight: 800;
-        box-shadow: 0 5px 0 #4C1D95, 0 10px 20px rgba(124, 58, 237, 0.4);
+        box-shadow: 0 5px 0 {C["pop"]}, 0 10px 20px {C["glow1"]};
         transform: translateY(-2px);
     }}
 
@@ -227,7 +230,7 @@ st.markdown(
         background: linear-gradient(90deg, {C["accent"]}, {C["accent2"]});
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        filter: drop-shadow(0 8px 16px rgba(139, 92, 246, 0.25));
+        filter: drop-shadow(0 8px 16px {C["glow1"]});
     }}
 
     .hero-description {{
@@ -482,7 +485,7 @@ st.markdown(
     .stButton > button,
     .stFormSubmitButton > button {{
         background: linear-gradient(100deg, {C["accent"]}, {C["accent2"]});
-        color: #FFFFFF !important;
+        color: {C["btn_text"]} !important;
         border: none !important;
         border-radius: 14px !important;
         min-height: 50px;
@@ -500,7 +503,7 @@ st.markdown(
     .stButton > button:active,
     .stFormSubmitButton > button:active {{
         transform: translateY(4px);
-        box-shadow: 0 2px 0 #4C1D95;
+        box-shadow: 0 2px 0 {C["pop"]};
     }}
 
     button[kind="secondary"] {{
@@ -983,3 +986,4 @@ st.markdown(
     '</div>',
     unsafe_allow_html=True
 )
+
