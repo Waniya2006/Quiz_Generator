@@ -62,24 +62,24 @@ THEMES = {
         "btn_3d": "0 6px 0 #4C1D95, 0 14px 24px rgba(56, 189, 248, 0.25)",
     },
     "Light": {
-        "bg": "#F1F5F9",
-        "sidebar": "#FFFFFF",
+        "bg": "#FFF8FC",
+        "sidebar": "#FFF0F6",
         "card": "#FFFFFF",
-        "card2": "#EEF2FF",
-        "option_bg": "#F8FAFC",
-        "option_hover": "#E0E7FF",
-        "text": "#0F172A",
-        "muted": "#64748B",
-        "border": "#CBD5E1",
-        "accent": "#7C3AED",
-        "accent2": "#2563EB",
-        "input": "#FFFFFF",
-        "success": "#059669",
-        "success_bg": "rgba(5, 150, 105, 0.12)",
-        "danger": "#E11D48",
-        "danger_bg": "rgba(225, 29, 72, 0.12)",
-        "shadow_3d": "0 18px 35px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
-        "btn_3d": "0 6px 0 #5B21B6, 0 12px 20px rgba(37, 99, 235, 0.2)",
+        "card2": "#F3EAFE",
+        "option_bg": "#FFF5FA",
+        "option_hover": "#FCE1EF",
+        "text": "#493B5C",
+        "muted": "#887B98",
+        "border": "#E8D9F2",
+        "accent": "#A78BFA",
+        "accent2": "#F09ABF",
+        "input": "#FFFBFE",
+        "success": "#399B78",
+        "success_bg": "rgba(57, 155, 120, 0.12)",
+        "danger": "#D96C86",
+        "danger_bg": "rgba(217, 108, 134, 0.12)",
+        "shadow_3d": "0 18px 35px -12px rgba(167, 139, 250, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+        "btn_3d": "0 6px 0 #8B70C9, 0 12px 20px rgba(240, 154, 191, 0.25)",
     }
 }
 
@@ -100,8 +100,9 @@ st.markdown(
 
     .stApp {{
         background:
-            radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.14), transparent 35%),
-            radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
+            radial-gradient(circle at 15% 10%, rgba(196, 181, 253, 0.25), transparent 35%),
+            radial-gradient(circle at 85% 15%, rgba(249, 168, 212, 0.22), transparent 35%),
+            radial-gradient(circle at 50% 90%, rgba(186, 230, 253, 0.18), transparent 40%),
             {C["bg"]};
         color: {C["text"]};
     }}
@@ -150,7 +151,7 @@ st.markdown(
         color: #FFFFFF !important;
         font-size: 24px;
         font-weight: 800;
-        box-shadow: 0 5px 0 #4C1D95, 0 10px 20px rgba(124, 58, 237, 0.4);
+        box-shadow: 0 5px 0 #8B70C9, 0 10px 20px rgba(167, 139, 250, 0.35);
         transform: translateY(-2px);
     }}
 
@@ -222,7 +223,7 @@ st.markdown(
         background: linear-gradient(90deg, {C["accent"]}, {C["accent2"]});
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        filter: drop-shadow(0 8px 16px rgba(139, 92, 246, 0.25));
+        filter: drop-shadow(0 8px 16px rgba(167, 139, 250, 0.20));
     }}
 
     .hero-description {{
